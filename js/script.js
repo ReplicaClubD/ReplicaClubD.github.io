@@ -8,6 +8,15 @@ const initBg = () => {
 };
 initBg();
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const skipIntro = new URLSearchParams(window.location.search).has('skipIntro');
+
+if (skipIntro) {
+    const splash = document.getElementById('splash');
+    if (splash) splash.style.display = 'none';
+    document.body.classList.remove('no-scroll');
+}
+
 // ── scroll reveal ──
 const revealObserverOptions = { threshold: 0.15 };
 const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -20,9 +29,73 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, revealObserverOptions);
 
 document.querySelectorAll('.reveal').forEach((el, index) => {
-    el.style.transitionDelay = `${(index % 4) * 0.15}s`;
+    el.style.transitionDelay = prefersReducedMotion ? '0s' : `${(index % 4) * 0.08}s`;
     revealObserver.observe(el);
 });
+
+// ── cinematic gallery ──
+const galleryTrack = document.querySelector('.screenshots-grid');
+const galleryItems = Array.from(document.querySelectorAll('.screenshot-item'));
+const galleryPrev = document.querySelector('.gallery-prev');
+const galleryNext = document.querySelector('.gallery-next');
+const galleryProgress = document.querySelector('.gallery-progress span');
+let activeGalleryIndex = 0;
+let galleryFrame = 0;
+
+const updateGallery = () => {
+    if (!galleryTrack || galleryItems.length === 0) return;
+
+    const galleryCenter = galleryTrack.scrollLeft + (galleryTrack.clientWidth / 2);
+    let closestDistance = Number.POSITIVE_INFINITY;
+
+    galleryItems.forEach((item, index) => {
+        const itemCenter = item.offsetLeft + (item.offsetWidth / 2);
+        const distance = Math.abs(itemCenter - galleryCenter);
+
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            activeGalleryIndex = index;
+        }
+    });
+
+    galleryItems.forEach((item, index) => {
+        item.classList.toggle('is-active', index === activeGalleryIndex);
+    });
+
+    if (galleryPrev) galleryPrev.disabled = activeGalleryIndex === 0;
+    if (galleryNext) galleryNext.disabled = activeGalleryIndex === galleryItems.length - 1;
+    if (galleryProgress) {
+        galleryProgress.style.transform = `scaleX(${(activeGalleryIndex + 1) / galleryItems.length})`;
+    }
+};
+
+const scheduleGalleryUpdate = () => {
+    window.cancelAnimationFrame(galleryFrame);
+    galleryFrame = window.requestAnimationFrame(updateGallery);
+};
+
+const showGalleryItem = (index) => {
+    const targetIndex = Math.max(0, Math.min(index, galleryItems.length - 1));
+    galleryItems[targetIndex]?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+        inline: 'center'
+    });
+};
+
+galleryPrev?.addEventListener('click', () => showGalleryItem(activeGalleryIndex - 1));
+galleryNext?.addEventListener('click', () => showGalleryItem(activeGalleryIndex + 1));
+
+galleryTrack?.addEventListener('scroll', scheduleGalleryUpdate, { passive: true });
+galleryTrack?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showGalleryItem(activeGalleryIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+});
+
+window.addEventListener('resize', scheduleGalleryUpdate, { passive: true });
+window.requestAnimationFrame(updateGallery);
 
 // ── hero fade on scroll ──
 const heroContent = document.querySelector('.hero-content.pc-layout');
@@ -38,17 +111,37 @@ const lightboxImg = document.getElementById('lightbox-img');
 const lightboxClose = document.getElementById('lightbox-close');
 
 const closeLightbox = () => {
-    if (lightbox) lightbox.classList.remove('active');
+    if (lightbox) {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+    }
+    document.body.classList.remove('no-scroll');
 };
 
-document.querySelectorAll('.screenshot-item').forEach((item) => {
-    item.addEventListener('click', () => {
+document.querySelectorAll('.screenshot-item').forEach((item, index) => {
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', `スクリーンショット ${index + 1} を拡大表示`);
+
+    const openLightbox = () => {
         const img = item.querySelector('img');
         if (img && lightboxImg) {
             lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
         }
         if (lightbox) {
             lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('no-scroll');
+            lightboxClose?.focus();
+        }
+    };
+
+    item.addEventListener('click', openLightbox);
+    item.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openLightbox();
         }
     });
 });
@@ -71,7 +164,7 @@ document.addEventListener('keydown', (e) => {
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
-window.addEventListener('scroll', () => {
+const updateNavigation = () => {
     let currentSectionId = '';
     sections.forEach((section) => {
         if (window.scrollY >= section.offsetTop - 120) {
@@ -80,22 +173,25 @@ window.addEventListener('scroll', () => {
     });
 
     navLinks.forEach((link) => {
-        if (link.getAttribute('href') === `#${currentSectionId}`) {
-            link.style.color = 'var(--accent2)';
-        } else {
-            link.style.color = '';
-        }
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
     });
-}, { passive: true });
+
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+    document.documentElement.style.setProperty('--scroll-progress', progress.toString());
+};
+
+window.addEventListener('scroll', updateNavigation, { passive: true });
+updateNavigation();
 
 // ── mobile background scroll ──
 window.addEventListener('scroll', () => {
     if (window.innerWidth <= 1024) {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         if (maxScroll > 0) {
-            const scrollRatio = window.scrollY / maxScroll;
-            const startPosition = 5;
-            const currentPosition = startPosition + (scrollRatio * (100 - startPosition));
+            const scrollRatio = Math.min(window.scrollY / window.innerHeight, 1);
+            const startPosition = 6;
+            const currentPosition = startPosition + (scrollRatio * 16);
 
             // bodyの直接書き換えをやめて、CSS変数に位置の数値を渡す
             document.documentElement.style.setProperty('--bg-pos-x', `${currentPosition}%`);
@@ -111,14 +207,20 @@ window.addEventListener('load', () => {
     const splashLogo = document.querySelector('.splash-logo');
 
     if (splash && splashLogo) {
+        if (skipIntro) {
+            splash.classList.add('loaded');
+            document.body.classList.remove('no-scroll');
+            return;
+        }
+
         setTimeout(() => {
             splashLogo.classList.add('show');
-        }, 1500);
+        }, prefersReducedMotion ? 0 : 250);
 
         setTimeout(() => {
             splash.classList.add('loaded');
             document.body.classList.remove('no-scroll');
-        }, 5000);
+        }, prefersReducedMotion ? 0 : 2200);
     } else {
         document.body.classList.remove('no-scroll');
     }

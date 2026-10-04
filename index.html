@@ -5,17 +5,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Replica Club √D</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body class="no-scroll">
 
-  <div id="splash">
-    <div class="splash-logo">Replica Club √D</div>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-logo">
+      <img src="img/ReplicaClub_RouteD_LOGO.png" alt="" class="splash-logo-img" width="4134" height="2136">
+    </div>
   </div>
 
-  <div id="transition-overlay">
+  <div id="transition-overlay" aria-hidden="true">
     <div class="stripe stripe-1"></div>
     <div class="stripe stripe-2"></div>
     <div class="stripe stripe-3"></div>
@@ -23,8 +25,10 @@
     <div class="stripe stripe-5"></div>
   </div>
 
-  <nav>
-    <a class="nav-logo" href="#">Replica Club √D</a>
+  <nav aria-label="メインナビゲーション">
+    <a class="nav-logo" href="#" aria-label="Replica Club ルートD トップへ">
+      <img src="img/ReplicaClub_RouteD_LOGO.png" alt="" class="nav-logo-img" width="4134" height="2136">
+    </a>
     <ul class="nav-links">
       <li><a href="#about">Story</a></li>
       <li><a href="#movie">Movie</a></li>
@@ -42,7 +46,10 @@
         <p class="eyebrow">コズミックサスペンス × ダークファンタジー ADV</p>
       </div>
       <div class="sp-text-bottom">
-        <h1 class="title">Replica Club <span class="title-sqrt">√D</span></h1>
+        <h1 class="title">
+          <img src="img/ReplicaClub_RouteD_LOGO.png" alt="Replica Club ルートD" class="title-logo" width="4134"
+            height="2136">
+        </h1>
         <p class="hero-desc">
           夢と現実の境界が溶けた廃退した都市。<br>
           彼女たちは複製された記憶の中に、本物を探し続ける。
@@ -102,28 +109,37 @@
       <p class="section-label reveal">Gallery</p>
       <h2 class="section-title reveal">スクリーンショット</h2>
       <div class="section-divider reveal"></div>
-      <div class="screenshots-grid">
-        <div class="screenshot-item reveal" data-index="0">
-          <img src="img/SS_RepD01.jpg" alt="Scene 01">
+      <div class="gallery-shell reveal">
+        <button class="gallery-control gallery-prev" type="button" aria-label="前のスクリーンショット">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="screenshots-grid" aria-label="スクリーンショットギャラリー">
+          <div class="screenshot-item is-active" data-index="0">
+            <img src="img/SS_RepD01.jpg" alt="Scene 01">
+          </div>
+          <div class="screenshot-item" data-index="1">
+            <img src="img/SS_RepD02.jpg" alt="Scene 02">
+          </div>
+          <div class="screenshot-item" data-index="2">
+            <img src="img/SS_RepD03.jpg" alt="Scene 03">
+          </div>
+          <div class="screenshot-item" data-index="3">
+            <img src="img/SS_RepD04.jpg" alt="Scene 04">
+          </div>
+          <div class="screenshot-item" data-index="4">
+            <img src="img/SS_RepD05.jpg" alt="Scene 05">
+          </div>
         </div>
-        <div class="screenshot-item reveal" data-index="1">
-          <img src="img/SS_RepD02.jpg" alt="Scene 02">
-        </div>
-        <div class="screenshot-item reveal" data-index="2">
-          <img src="img/SS_RepD03.jpg" alt="Scene 03">
-        </div>
-        <div class="screenshot-item reveal" data-index="3">
-          <img src="img/SS_RepD04.jpg" alt="Scene 04">
-        </div>
-        <div class="screenshot-item reveal" data-index="4">
-          <img src="img/SS_RepD05.jpg" alt="Scene 05">
-        </div>
+        <button class="gallery-control gallery-next" type="button" aria-label="次のスクリーンショット">
+          <span aria-hidden="true">→</span>
+        </button>
+        <div class="gallery-progress" aria-hidden="true"><span></span></div>
       </div>
     </div>
   </section>
 
-  <div id="lightbox">
-    <button id="lightbox-close">&times;</button>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="スクリーンショット拡大表示" aria-hidden="true">
+    <button id="lightbox-close" type="button" aria-label="拡大表示を閉じる">&times;</button>
     <img id="lightbox-img" src="" alt="Screenshot">
   </div>
 
@@ -231,11 +247,14 @@
   </section>
 
   <footer>
-    <div class="footer-logo">Replica Club √D</div>
+    <div class="footer-logo">
+      <img src="img/ReplicaClub_RouteD_LOGO.png" alt="Replica Club ルートD" class="footer-logo-img" width="4134"
+        height="2136">
+    </div>
     <p class="footer-copy">&copy; 2026 Replica Club Project. All rights reserved.</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=5"></script>
 </body>
 
 </html>
