@@ -500,6 +500,7 @@ section:not(#hero)::before {
 footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px solid rgba(255, 255, 255, .08); background: #030204; text-align: center; }
 .footer-logo { margin-bottom: .65rem; }
 .footer-logo-img { display: block; width: min(52vw, 190px); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 16px rgba(228, 38, 63, .12)); }
+.footer-seo-name { margin-bottom: .45rem; color: #91858a; font-family: 'Noto Serif JP', serif; font-size: .68rem; letter-spacing: .08em; }
 .footer-copy { color: #746a6e; font-size: .66rem; letter-spacing: .08em; }
 
 /* ── motion ───────────────────────────────────────── */
