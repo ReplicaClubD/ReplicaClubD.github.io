@@ -8,6 +8,7 @@ const initBg = () => {
 };
 initBg();
 
+const IS_EN = document.documentElement.lang.startsWith('en');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPLASH_SEEN_KEY = 'rcd-splash-seen';
 const hasSeenSplash = (() => {
@@ -33,7 +34,7 @@ const setNavOpen = (open) => {
     if (!siteNav || !navToggle) return;
     siteNav.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    navToggle.setAttribute('aria-label', IS_EN ? (open ? 'Close menu' : 'Open menu') : (open ? 'メニューを閉じる' : 'メニューを開く'));
 };
 
 if (siteNav && navToggle && navMenu) {
@@ -211,7 +212,7 @@ const openLightbox = (item) => {
 galleryItems.forEach((item, index) => {
     item.setAttribute('role', 'button');
     item.setAttribute('tabindex', '0');
-    item.setAttribute('aria-label', `スクリーンショット ${index + 1} を拡大表示`);
+    item.setAttribute('aria-label', IS_EN ? `View screenshot ${index + 1}` : `スクリーンショット ${index + 1} を拡大表示`);
 
     item.addEventListener('click', () => openLightbox(item));
     item.addEventListener('keydown', (event) => {
