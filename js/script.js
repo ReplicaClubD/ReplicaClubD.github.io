@@ -9,7 +9,11 @@ const initBg = () => {
 initBg();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const skipIntro = new URLSearchParams(window.location.search).has('skipIntro');
+const SPLASH_SEEN_KEY = 'rcd-splash-seen';
+const hasSeenSplash = (() => {
+    try { return sessionStorage.getItem(SPLASH_SEEN_KEY) === '1'; } catch (e) { return false; }
+})();
+const skipIntro = new URLSearchParams(window.location.search).has('skipIntro') || hasSeenSplash;
 
 if (skipIntro) {
     const splash = document.getElementById('splash');
@@ -203,17 +207,24 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // ── splash screen ──
-window.addEventListener('load', () => {
+// 全画像の load を待たず、DOM 構築完了＋ロゴ準備（最大1.2秒）で開始する
+const startSplash = () => {
     const splash = document.getElementById('splash');
     const splashLogo = document.querySelector('.splash-logo');
+    const splashImg = document.querySelector('.splash-logo-img');
 
-    if (splash && splashLogo) {
-        if (skipIntro) {
-            splash.classList.add('loaded');
-            document.body.classList.remove('no-scroll');
-            return;
-        }
+    if (!splash || !splashLogo || skipIntro) {
+        if (splash) splash.classList.add('loaded');
+        document.body.classList.remove('no-scroll');
+        return;
+    }
 
+    const logoReady = splashImg && typeof splashImg.decode === 'function'
+        ? splashImg.decode().catch(() => {})
+        : Promise.resolve();
+    const timeout = new Promise((resolve) => setTimeout(resolve, 1200));
+
+    Promise.race([logoReady, timeout]).then(() => {
         setTimeout(() => {
             splashLogo.classList.add('show');
         }, prefersReducedMotion ? 0 : 250);
@@ -221,10 +232,39 @@ window.addEventListener('load', () => {
         setTimeout(() => {
             splash.classList.add('loaded');
             document.body.classList.remove('no-scroll');
+            try { sessionStorage.setItem(SPLASH_SEEN_KEY, '1'); } catch (e) { /* ignore */ }
         }, prefersReducedMotion ? 0 : 2200);
-    } else {
-        document.body.classList.remove('no-scroll');
-    }
+    });
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startSplash);
+} else {
+    startSplash();
+}
+
+// ── YouTube: クリックで iframe を読み込む ──
+document.querySelectorAll('.yt-facade').forEach((facade) => {
+    const videoId = facade.dataset.videoId;
+    const thumb = facade.querySelector('.yt-thumb');
+
+    // maxresdefault が無い動画は 120x90 のダミー画像が返るので hqdefault に切替
+    thumb?.addEventListener('load', () => {
+        if (thumb.naturalWidth <= 120) {
+            thumb.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+        }
+    }, { once: true });
+    thumb?.addEventListener('error', () => { thumb.style.visibility = 'hidden'; }, { once: true });
+
+    facade.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        iframe.title = facade.dataset.title || 'YouTube video player';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        facade.replaceWith(iframe);
+        iframe.focus();
+    }, { once: true });
 });
 
 // ── breakpoint transition ──
