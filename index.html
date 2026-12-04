@@ -91,7 +91,14 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600;700&display=swap" />
+  <link rel="preload" as="image" href="img/keyArt_PC.webp" type="image/webp" media="(min-width: 1025px)" />
+  <link rel="preload" as="image" href="img/keyArt.webp" type="image/webp" media="(max-width: 1024px)" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
+  <script>
+    try { if (sessionStorage.getItem('rcd-splash-seen')) document.documentElement.classList.add('skip-splash'); } catch (e) {}
+  </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
@@ -99,7 +106,8 @@
 
   <div id="splash" aria-hidden="true">
     <div class="splash-logo">
-      <img src="img/ReplicaClub_RouteD_LOGO.png" alt="" class="splash-logo-img" width="4134" height="2136">
+      <img src="img/ReplicaClub_RouteD_LOGO.webp" srcset="img/ReplicaClub_RouteD_LOGO-400.webp 400w, img/ReplicaClub_RouteD_LOGO.webp 1100w"
+        sizes="min(78vw, 520px)" alt="" class="splash-logo-img" width="1100" height="568" fetchpriority="high">
     </div>
   </div>
 
@@ -113,7 +121,7 @@
 
   <nav aria-label="メインナビゲーション">
     <a class="nav-logo" href="#" aria-label="Replica Club ルートD、通称レプクラ トップへ">
-      <img src="img/ReplicaClub_RouteD_LOGO.png" alt="" class="nav-logo-img" width="4134" height="2136">
+      <img src="img/ReplicaClub_RouteD_LOGO-400.webp" alt="" class="nav-logo-img" width="400" height="207">
     </a>
     <ul class="nav-links">
       <li><a href="#about">Story</a></li>
@@ -133,8 +141,9 @@
       </div>
       <div class="sp-text-bottom">
         <h1 class="title">
-          <img src="img/ReplicaClub_RouteD_LOGO.png" alt="Replica Club √D（レプリカクラブ ルートD／レプクラ）"
-            class="title-logo" width="4134" height="2136">
+          <img src="img/ReplicaClub_RouteD_LOGO.webp" srcset="img/ReplicaClub_RouteD_LOGO-400.webp 400w, img/ReplicaClub_RouteD_LOGO.webp 1100w"
+            sizes="min(82vw, 400px)" alt="Replica Club √D（レプリカクラブ ルートD／レプクラ）"
+            class="title-logo" width="1100" height="568">
         </h1>
         <p class="hero-desc">
           夢と現実の境界が溶けた廃退した都市。<br>
@@ -151,7 +160,9 @@
       <div class="section-divider reveal"></div>
       <div class="about-grid">
         <div class="about-image-placeholder reveal">
-          <img src="img/keyArt.jpg" alt="Key Visual" class="about-key-visual">
+          <img src="img/keyArt.webp" srcset="img/keyArt-960.webp 960w, img/keyArt.webp 1920w"
+            sizes="(max-width: 1024px) 100vw, 720px" alt="Key Visual" class="about-key-visual"
+            width="1920" height="1080" loading="lazy" decoding="async">
         </div>
         <div class="about-text reveal">
           <h3>廃墟の楽園、複製の愛</h3>
@@ -183,9 +194,13 @@
       <h2 class="section-title reveal">プロモーションビデオ</h2>
       <div class="section-divider reveal"></div>
       <div class="movie-wrapper reveal">
-        <iframe src="https://www.youtube.com/embed/bBSRO4o_fog" title="YouTube video player" frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen></iframe>
+        <button class="yt-facade" type="button" data-video-id="bBSRO4o_fog" aria-label="プロモーションビデオを再生">
+          <img src="https://i.ytimg.com/vi/bBSRO4o_fog/maxresdefault.jpg" alt="" class="yt-thumb" width="1280"
+            height="720" loading="lazy" decoding="async">
+          <span class="yt-play" aria-hidden="true">
+            <svg viewBox="0 0 68 48" width="68" height="48"><path class="yt-play-bg" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.2 34 .2 34 .2s-21.2 0-26.5 1.5a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -201,19 +216,29 @@
         </button>
         <div class="screenshots-grid" aria-label="スクリーンショットギャラリー">
           <div class="screenshot-item is-active" data-index="0">
-            <img src="img/SS_RepD01.jpg" alt="Scene 01">
+            <img src="img/SS_RepD01.webp" srcset="img/SS_RepD01-960.webp 960w, img/SS_RepD01.webp 1919w"
+              sizes="(max-width: 620px) 86vw, (max-width: 1024px) min(84vw, 760px), min(76vw, 920px)"
+              alt="Scene 01" width="1919" height="1080" loading="lazy" decoding="async">
           </div>
           <div class="screenshot-item" data-index="1">
-            <img src="img/SS_RepD02.jpg" alt="Scene 02">
+            <img src="img/SS_RepD02.webp" srcset="img/SS_RepD02-960.webp 960w, img/SS_RepD02.webp 1920w"
+              sizes="(max-width: 620px) 86vw, (max-width: 1024px) min(84vw, 760px), min(76vw, 920px)"
+              alt="Scene 02" width="1920" height="1104" loading="lazy" decoding="async">
           </div>
           <div class="screenshot-item" data-index="2">
-            <img src="img/SS_RepD03.jpg" alt="Scene 03">
+            <img src="img/SS_RepD03.webp" srcset="img/SS_RepD03-960.webp 960w, img/SS_RepD03.webp 1920w"
+              sizes="(max-width: 620px) 86vw, (max-width: 1024px) min(84vw, 760px), min(76vw, 920px)"
+              alt="Scene 03" width="1920" height="1086" loading="lazy" decoding="async">
           </div>
           <div class="screenshot-item" data-index="3">
-            <img src="img/SS_RepD04.jpg" alt="Scene 04">
+            <img src="img/SS_RepD04.webp" srcset="img/SS_RepD04-960.webp 960w, img/SS_RepD04.webp 1875w"
+              sizes="(max-width: 620px) 86vw, (max-width: 1024px) min(84vw, 760px), min(76vw, 920px)"
+              alt="Scene 04" width="1875" height="1059" loading="lazy" decoding="async">
           </div>
           <div class="screenshot-item" data-index="4">
-            <img src="img/SS_RepD05.jpg" alt="Scene 05">
+            <img src="img/SS_RepD05.webp" srcset="img/SS_RepD05-960.webp 960w, img/SS_RepD05.webp 1811w"
+              sizes="(max-width: 620px) 86vw, (max-width: 1024px) min(84vw, 760px), min(76vw, 920px)"
+              alt="Scene 05" width="1811" height="1018" loading="lazy" decoding="async">
           </div>
         </div>
         <button class="gallery-control gallery-next" type="button" aria-label="次のスクリーンショット">
@@ -237,7 +262,9 @@
       <div class="characters-grid">
         <div class="character-card reveal">
           <div class="character-portrait">
-            <img src="img/kain.jpg" alt="kain">
+            <img src="img/kain.webp" srcset="img/kain-500.webp 500w, img/kain.webp 1000w"
+              sizes="(max-width: 370px) 100vw, (max-width: 1024px) 50vw, 340px" alt="kain"
+              width="1000" height="1500" loading="lazy" decoding="async">
           </div>
           <div class="character-info">
             <div class="character-name">ケイン・D</div>
@@ -246,7 +273,9 @@
         </div>
         <div class="character-card reveal">
           <div class="character-portrait">
-            <img src="img/suzuno.jpg" alt="suzuno">
+            <img src="img/suzuno.webp" srcset="img/suzuno-500.webp 500w, img/suzuno.webp 1000w"
+              sizes="(max-width: 370px) 100vw, (max-width: 1024px) 50vw, 340px" alt="suzuno"
+              width="1000" height="1500" loading="lazy" decoding="async">
           </div>
           <div class="character-info">
             <div class="character-name">暮月 涼乃</div>
@@ -255,7 +284,9 @@
         </div>
         <div class="character-card reveal">
           <div class="character-portrait">
-            <img src="img/dysphoria.jpg" alt="dysphoria">
+            <img src="img/dysphoria.webp" srcset="img/dysphoria-500.webp 500w, img/dysphoria.webp 1000w"
+              sizes="(max-width: 370px) 100vw, (max-width: 1024px) 50vw, 340px" alt="dysphoria"
+              width="1000" height="1500" loading="lazy" decoding="async">
           </div>
           <div class="character-info">
             <div class="character-name">ディスフォリア</div>
@@ -264,7 +295,9 @@
         </div>
         <div class="character-card reveal">
           <div class="character-portrait">
-            <img src="img/maria.jpg" alt="maria">
+            <img src="img/maria.webp" srcset="img/maria-500.webp 500w, img/maria.webp 1000w"
+              sizes="(max-width: 370px) 100vw, (max-width: 1024px) 50vw, 340px" alt="maria"
+              width="1000" height="1500" loading="lazy" decoding="async">
           </div>
           <div class="character-info">
             <div class="character-name">マリア</div>
@@ -334,14 +367,14 @@
 
   <footer>
     <div class="footer-logo">
-      <img src="img/ReplicaClub_RouteD_LOGO.png" alt="Replica Club √D（レプリカクラブ ルートD／レプクラ）"
-        class="footer-logo-img" width="4134" height="2136">
+      <img src="img/ReplicaClub_RouteD_LOGO-400.webp" alt="Replica Club √D（レプリカクラブ ルートD／レプクラ）"
+        class="footer-logo-img" width="400" height="207" loading="lazy" decoding="async">
     </div>
     <p class="footer-seo-name">Replica Club √D（レプリカクラブ ルートD）— 通称「レプクラ」公式サイト</p>
     <p class="footer-copy">&copy; 2026 Replica Club Project. All rights reserved.</p>
   </footer>
 
-  <script src="js/script.js?v=5"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 
 </html>
