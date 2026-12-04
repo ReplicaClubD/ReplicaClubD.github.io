@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://replicaclubd.github.io/</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://replicaclubd.github.io/img/keyArt_PC.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/keyArt.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/ReplicaClub_RouteD_LOGO.png</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/SS_RepD01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/SS_RepD02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/SS_RepD03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/SS_RepD04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/SS_RepD05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/suzuno.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/kain.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/dysphoria.jpg</image:loc></image:image>
+    <image:image><image:loc>https://replicaclubd.github.io/img/maria.jpg</image:loc></image:image>
   </url>
 </urlset>
