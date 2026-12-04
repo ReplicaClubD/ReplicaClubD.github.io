@@ -264,3 +264,21 @@ window.addEventListener('resize', () => {
         }
     }
 }, { passive: true });
+
+// ── system videos: play only while visible ──
+const systemVideos = document.querySelectorAll('.system-video');
+if (systemVideos.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.35 });
+    systemVideos.forEach((video) => videoObserver.observe(video));
+} else {
+    systemVideos.forEach((video) => { video.controls = true; });
+}
