@@ -82,7 +82,10 @@
         },
         "sameAs": [
           "https://store.steampowered.com/app/3923910/Replica_Club_D_D/",
-          "https://x.com/Dysphoria96"
+          "https://x.com/Dysphoria96",
+          "https://dysphoria96.fanbox.cc/",
+          "https://www.instagram.com/dysphoria96/",
+          "https://www.youtube.com/@dysphoria96"
         ],
         "mainEntityOfPage": {
           "@id": "https://replicaclubd.github.io/#website"
@@ -95,7 +98,7 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600;700&display=swap" />
   <link rel="preload" as="image" href="img/keyArt_PC.webp" type="image/webp" media="(min-width: 1025px)" />
   <link rel="preload" as="image" href="img/keyArt.webp" type="image/webp" media="(max-width: 1024px)" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
   <script>
     try { if (sessionStorage.getItem('rcd-splash-seen')) document.documentElement.classList.add('skip-splash'); } catch (e) {}
   </script>
@@ -124,7 +127,9 @@
       <img src="img/ReplicaClub_RouteD_LOGO-400.webp" alt="" class="nav-logo-img" width="400" height="207">
     </a>
     <ul class="nav-links">
+      <li><a href="#news">News</a></li>
       <li><a href="#about">Story</a></li>
+      <li><a href="#system">System</a></li>
       <li><a href="#movie">Movie</a></li>
       <li><a href="#screenshots">Gallery</a></li>
       <li><a href="#characters">Cast</a></li>
@@ -135,7 +140,13 @@
   <section id="hero">
     <div class="hero-bg"></div>
 
-    <div class="hero-content sp-layout sp-only">
+    <a href="https://camp-fire.jp/projects/995501/view" class="cf-ribbon" target="_blank" rel="noopener">
+      <span class="cf-ribbon-date">12.09 START</span>
+      <span class="cf-ribbon-text">クラウドファンディング開始</span>
+      <span class="cf-ribbon-go">CAMPFIRE ↗</span>
+    </a>
+
+    <div class="hero-content sp-layout">
       <div class="sp-text-top">
         <p class="eyebrow">コズミックサスペンス × ダークファンタジー ADV</p>
       </div>
@@ -150,6 +161,62 @@
           彼女たちは複製された記憶の中に、本物を探し続ける。
         </p>
       </div>
+    </div>
+
+    <div class="hero-content pc-layout pc-only">
+      <div class="hero-stage">
+        <a href="https://store.steampowered.com/app/3923910/Replica_Club_D_D/" class="hero-cta" target="_blank"
+          rel="noopener">
+          <svg class="hero-cta-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="hero-cta-text">
+            <span class="hero-cta-label">Steamでウィッシュリスト登録</span>
+            <span class="hero-cta-sub">Wishlist on Steam</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <p class="section-label reveal">News</p>
+      <h2 class="section-title reveal">お知らせ</h2>
+      <div class="section-divider reveal"></div>
+      <div class="news-feature reveal" id="crowdfunding">
+        <div class="news-date">
+          <span class="news-date-year">2026</span>
+          <span class="news-date-day">12.09</span>
+          <span class="news-date-week">WED</span>
+          <span class="news-date-start">START</span>
+        </div>
+        <div class="news-body">
+          <p class="news-kicker">Crowdfunding</p>
+          <h3 class="news-title">クラウドファンディング開始</h3>
+          <p class="news-text">
+            12月9日より、CAMPFIREにてクラウドファンディングを開始します。<br>
+            主にゲーム中の楽曲（BGM）の制作資金を募ります。<br>
+            開始のお知らせはX（@Dysphoria96）でご案内します。
+          </p>
+          <div class="news-actions">
+            <a href="https://camp-fire.jp/projects/995501/view" class="news-cta" target="_blank" rel="noopener">
+              <span class="news-cta-label">CAMPFIREで見る</span>
+              <span class="news-cta-sub">Support on CAMPFIRE</span>
+            </a>
+            <a href="https://x.com/Dysphoria96" class="news-link" target="_blank" rel="noopener">
+              Xで最新情報をチェック
+            </a>
+          </div>
+        </div>
+      </div>
+      <ul class="news-list">
+        <li class="news-item reveal">
+          <time datetime="2026-12">2026.12</time>
+          <span class="news-badge">NEW</span>
+          <a href="https://dysphoria96.fanbox.cc/" target="_blank" rel="noopener">pixivFANBOXをはじめました。開発の裏話、限定公開漫画、設定資料などを公開予定です（フォロー無料）。</a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -185,6 +252,62 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="container">
+      <p class="section-label reveal">System</p>
+      <h2 class="section-title system-heading reveal">正気を保つか、失って見えるものか。<br class="pc-br">あなたはどちらを信じるか。</h2>
+      <div class="section-divider reveal"></div>
+      <div class="system-list">
+        <article class="system-row">
+          <div class="system-media reveal">
+            <video class="system-video" muted loop playsinline preload="none" poster="img/system-tansaku.webp"
+              width="616" height="346" aria-label="探索パートのプレイ画面">
+              <source src="video/tansaku.webm" type="video/webm">
+              <source src="video/tansaku.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="system-text reveal">
+            <p class="system-en">Exploration</p>
+            <h3 class="system-name">探索</h3>
+            <p class="system-catch"><em>SAN値</em>によって見えるものが変わる街</p>
+            <p class="system-desc">画面上のオブジェクトを調べ、調査を進めるほどSAN値チェックが発生。<br>失敗すればより多く正気を削られ、推理へとつながる「欠片」が手に入る。</p>
+          </div>
+        </article>
+        <article class="system-row is-reverse">
+          <div class="system-media reveal">
+            <video class="system-video" muted loop playsinline preload="none" poster="img/system-suiri.webp"
+              width="616" height="346" aria-label="推理パートのプレイ画面">
+              <source src="video/suiri.webm" type="video/webm">
+              <source src="video/suiri.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="system-text reveal">
+            <p class="system-en">Deduction</p>
+            <h3 class="system-name">推理</h3>
+            <p class="system-catch">探索で得た情報を糧に<em>罪</em>を描け！</p>
+            <p class="system-desc">探索で集めた記憶の欠片を、額縁の中にはめ直していく。<br>「どこで起きたのか」「そこに何が残されていたのか」――<br>問いに答えるたび、事件が一枚の絵として浮かび上がる。</p>
+          </div>
+        </article>
+        <article class="system-row">
+          <div class="system-media reveal">
+            <video class="system-video" muted loop playsinline preload="none" poster="img/system-sentou.webp"
+              width="616" height="340" aria-label="戦闘パートのプレイ画面">
+              <source src="video/sentou.webm" type="video/webm">
+              <source src="video/sentou.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="system-text reveal">
+            <p class="system-en">Battle</p>
+            <h3 class="system-name">戦闘</h3>
+            <p class="system-catch"><em>ダイス</em>が勝敗を分けるカードバトル</p>
+            <p class="system-desc">カードを3枚選び、3D6・2D10……TRPGさながらにダイスを振って戦う。<br>SAN値を失うほど文字は崩れ、技は書き換わっていく。</p>
+          </div>
+        </article>
+      </div>
+      <p class="system-note reveal">※ゲームは開発中の画面です。</p>
     </div>
   </section>
 
@@ -314,6 +437,28 @@
       <h2 class="section-title reveal">SNS / Links</h2>
       <div class="section-divider reveal"></div>
       <div class="links-grid">
+        <a href="https://dysphoria96.fanbox.cc/" class="link-card link-card-featured reveal" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.2 6.8 3.4L12 11 5.2 7.6 12 4.2zM5 9.3l6 3v7.4l-6-3V9.3zm8 10.4v-7.4l6-3v7.4l-6 3z" />
+            </svg>
+          </div>
+          <div class="link-info">
+            <div class="link-name">pixivFANBOX <span class="link-new">NEW</span></div>
+            <div class="link-handle">はじめました。開発裏話・限定漫画・設定資料など</div>
+          </div>
+        </a>
+        <a href="https://camp-fire.jp/projects/995501/view" class="link-card link-card-featured reveal" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2c.6 3.2-1.4 4.9-2.9 6.6C7.6 10.3 6 12.1 6 15a6 6 0 0 0 12 0c0-2.6-1.3-4.6-2.6-6.1.1 1.6-.5 3-1.6 3.6.3-3.9-.6-7.4-1.8-10.5zm0 17.5a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.2-2.6 2.1-3.6.2 1 .9 1.5 1.6 1.6.5-.6.7-1.3.7-2 .9 1 1.2 2.2 1.2 3.2a2.8 2.8 0 0 1-2.8 3.6z" />
+            </svg>
+          </div>
+          <div class="link-info">
+            <div class="link-name">CAMPFIRE <span class="link-new">12.09</span></div>
+            <div class="link-handle">クラウドファンディング（BGM制作）</div>
+          </div>
+        </a>
         <a href="https://x.com/Dysphoria96" class="link-card reveal">
           <div class="link-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -324,6 +469,28 @@
           <div class="link-info">
             <div class="link-name">X (Twitter)</div>
             <div class="link-handle">@Dysphoria96</div>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/dysphoria96/" class="link-card reveal" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z" />
+            </svg>
+          </div>
+          <div class="link-info">
+            <div class="link-name">Instagram</div>
+            <div class="link-handle">@dysphoria96</div>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/@dysphoria96" class="link-card reveal" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+            </svg>
+          </div>
+          <div class="link-info">
+            <div class="link-name">YouTube</div>
+            <div class="link-handle">@dysphoria96</div>
           </div>
         </a>
         <a href="https://skeb.jp/@Dysphoria96" class="link-card reveal">
@@ -374,7 +541,7 @@
     <p class="footer-copy">&copy; 2026 Replica Club Project. All rights reserved.</p>
   </footer>
 
-  <script src="js/script.js?v=6"></script>
+  <script src="js/script.js?v=8"></script>
 </body>
 
 </html>
