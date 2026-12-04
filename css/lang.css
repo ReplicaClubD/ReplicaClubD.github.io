@@ -1,0 +1,71 @@
+/* Language switch (JA / EN). Kept separate from style.css. */
+.nav-links .lang-switch {
+  padding: .2rem .6rem;
+  border: 1px solid rgba(241, 238, 233, .35);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .72rem;
+  letter-spacing: .08em;
+}
+.nav-links .lang-switch::after { display: none; }
+.nav-links .lang-switch:hover { border-color: var(--ivory); }
+
+.footer-lang {
+  margin-bottom: .6rem;
+  color: #91858a;
+  font-family: 'Cinzel', 'Noto Sans JP', serif;
+  font-size: .78rem;
+  letter-spacing: .12em;
+}
+.footer-lang a { color: var(--ivory); text-decoration: underline; text-underline-offset: .2em; }
+.footer-lang a:hover { color: var(--crimson); }
+
+/* English page: Latin text reads better with less tracking */
+html[lang="en"] .section-title,
+html[lang="en"] .about-text h3,
+html[lang="en"] .news-title { letter-spacing: .02em; }
+html[lang="en"] .eyebrow { letter-spacing: .22em; }
+html[lang="en"] .hero-cta-label { letter-spacing: .06em; }
+html[lang="en"] .about-text p,
+html[lang="en"] .system-desc,
+html[lang="en"] .news-text { letter-spacing: .01em; }
+
+@media (max-width: 620px) {
+  nav.nav-enhanced .nav-links .lang-switch { padding: 1rem .2rem; border: 0; font-size: .9rem; }
+  .nav-links .lang-switch { padding: .15rem .45rem; }
+}
+
+/* English page PC hero: keyArt_PC has Japanese copy baked in.
+   Use the copy-free keyArt and overlay English text in the same picture coordinates. */
+html[lang="en"] body.bg-pc::after { background-image: url('../img/keyArt.webp'); }
+.hero-copy-en { display: none; }
+html[lang="en"] .hero-copy-en {
+  display: block;
+  position: absolute;
+  inset: 0;
+  color: var(--ivory);
+  font-family: 'Noto Serif JP', serif;
+  text-align: right;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .75);
+}
+.hero-copy-en-eyebrow {
+  position: absolute;
+  right: 6.8%;
+  top: 26.5%;
+  font-size: 1.02vw;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.hero-copy-en-desc {
+  position: absolute;
+  right: 6.8%;
+  top: 64.5%;
+  color: rgba(255, 255, 255, .88);
+  font-size: 1.2vw;
+  line-height: 1.75;
+  letter-spacing: .02em;
+}
+
+@media (max-width: 620px) {
+  html[lang="en"] .hero-desc { font-size: .8rem; line-height: 1.8; }
+  html[lang="en"] .hero-desc br { display: none; }
+}
