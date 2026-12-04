@@ -130,10 +130,11 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600;700&display=swap" />
   <link rel="preload" as="image" href="../img/keyArt.webp" type="image/webp" />
-  <link rel="stylesheet" href="../css/style.css?v=11" />
+  <link rel="stylesheet" href="../css/style.css?v=12" />
   <link rel="stylesheet" href="../css/lang.css?v=1" />
   <script>
     document.documentElement.classList.add('js');
+    try { var fx = localStorage.getItem('rcd-fx'); if (fx === 'off' || (fx === null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('fx-off'); } catch (e) {}
     try { if (sessionStorage.getItem('rcd-splash-seen')) document.documentElement.classList.add('skip-splash'); } catch (e) {}
   </script>
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
@@ -173,6 +174,7 @@
       <li><a href="#screenshots">Gallery</a></li>
       <li><a href="#characters">Cast</a></li>
       <li><a href="#links">Links</a></li>
+      <li class="fx-toggle-item"><button class="fx-toggle" type="button" aria-pressed="false" hidden><span class="fx-toggle-en" lang="en">FX</span><span class="fx-toggle-state" aria-hidden="true">ON</span><span class="nav-ja">Reduce effects</span></button></li>
       <li class="lang-switch-item"><a class="lang-switch" href="../" hreflang="ja" lang="ja">日本語</a></li>
     </ul>
   </nav>
@@ -226,7 +228,7 @@
 
   <section id="news">
     <div class="container">
-      <p class="section-label reveal">News</p>
+      <p class="section-label reveal" aria-hidden="true">News</p>
       <h2 class="section-title reveal">Latest News</h2>
       <div class="section-divider reveal"></div>
       <div class="news-feature reveal" id="crowdfunding">
@@ -237,7 +239,7 @@
           <span class="news-date-start">START</span>
         </time>
         <div class="news-body">
-          <p class="news-kicker">Crowdfunding</p>
+          <p class="news-kicker" aria-hidden="true">Crowdfunding</p>
           <h3 class="news-title">Crowdfunding Launches December 9</h3>
           <p class="news-text">
             Our crowdfunding campaign starts December 9 on CAMPFIRE, a Japanese crowdfunding platform.<br>
@@ -267,7 +269,7 @@
 
   <section id="about">
     <div class="container">
-      <p class="section-label reveal">Story</p>
+      <p class="section-label reveal" aria-hidden="true">Story</p>
       <h2 class="section-title reveal">Story</h2>
       <div class="section-divider reveal"></div>
       <div class="about-grid">
@@ -302,7 +304,7 @@
 
   <section id="system">
     <div class="container">
-      <p class="section-label reveal">System</p>
+      <p class="section-label reveal" aria-hidden="true">System</p>
       <h2 class="section-title system-heading reveal">Keep your sanity, or lose it and see what lies beyond.<br class="pc-br">Which will you believe?</h2>
       <div class="section-divider reveal"></div>
       <div class="system-list">
@@ -315,7 +317,7 @@
             </video>
           </div>
           <div class="system-text reveal">
-            <p class="system-en">Explore</p>
+            <p class="system-en" aria-hidden="true">Explore</p>
             <h3 class="system-name">Exploration</h3>
             <p class="system-catch">A city that changes with your <em>SANITY</em></p>
             <p class="system-desc">Examine objects on screen. The deeper you investigate, the more sanity rolls you face.<br>Pass or fail, you gain the fragments that lead to deduction. Failure just costs you more of your mind.</p>
@@ -330,7 +332,7 @@
             </video>
           </div>
           <div class="system-text reveal">
-            <p class="system-en">Deduce</p>
+            <p class="system-en" aria-hidden="true">Deduce</p>
             <h3 class="system-name">Deduction</h3>
             <p class="system-catch">Paint the <em>sin</em> with what you've uncovered</p>
             <p class="system-desc">Fit the memory fragments you gathered back into the frame.<br>"Where did it happen?" "What was left behind?"<br>With every answer, the case emerges as a single painting.</p>
@@ -345,7 +347,7 @@
             </video>
           </div>
           <div class="system-text reveal">
-            <p class="system-en">Fight</p>
+            <p class="system-en" aria-hidden="true">Fight</p>
             <h3 class="system-name">Battle</h3>
             <p class="system-catch">A card battle decided by the <em>dice</em></p>
             <p class="system-desc">Pick three cards and roll 3D6, 2D10… just like a tabletop RPG.<br>The more sanity you lose, the more the text crumbles and your skills rewrite themselves.</p>
@@ -358,7 +360,7 @@
 
   <section id="movie">
     <div class="container">
-      <p class="section-label reveal">Movie</p>
+      <p class="section-label reveal" aria-hidden="true">Movie</p>
       <h2 class="section-title reveal">Trailer</h2>
       <div class="section-divider reveal"></div>
       <div class="movie-wrapper reveal">
@@ -375,7 +377,7 @@
 
   <section id="screenshots">
     <div class="container">
-      <p class="section-label reveal">Gallery</p>
+      <p class="section-label reveal" aria-hidden="true">Gallery</p>
       <h2 class="section-title reveal">Screenshots</h2>
       <div class="section-divider reveal"></div>
       <div class="gallery-shell reveal">
@@ -420,7 +422,7 @@
 
   <section id="characters">
     <div class="container">
-      <p class="section-label reveal">Cast</p>
+      <p class="section-label reveal" aria-hidden="true">Cast</p>
       <h2 class="section-title reveal">Characters</h2>
       <div class="section-divider reveal"></div>
       <div class="characters-grid">
@@ -474,7 +476,7 @@
 
   <section id="links">
     <div class="container">
-      <p class="section-label reveal">Connect</p>
+      <p class="section-label reveal" aria-hidden="true">Connect</p>
       <h2 class="section-title reveal">SNS / Links</h2>
       <div class="section-divider reveal"></div>
       <div class="links-grid">
@@ -588,7 +590,7 @@
     <p class="footer-copy">&copy; 2026 Replica Club Project. All rights reserved.</p>
   </footer>
 
-  <script src="../js/script.js?v=9" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../js/script.js?v=10" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 
 </html>

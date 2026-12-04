@@ -10,6 +10,10 @@ initBg();
 
 const IS_EN = document.documentElement.lang.startsWith('en');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rootEl = document.documentElement;
+// 「演出を減らす」スイッチ（OS設定とは別）。true のときは動きを止める
+const isFxOff = () => rootEl.classList.contains('fx-off');
+const motionOK = () => !prefersReducedMotion && !isFxOff();
 const SPLASH_SEEN_KEY = 'rcd-splash-seen';
 const hasSeenSplash = (() => {
     try { return sessionStorage.getItem(SPLASH_SEEN_KEY) === '1'; } catch (e) { return false; }
@@ -78,7 +82,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, revealObserverOptions);
 
 document.querySelectorAll('.reveal').forEach((el, index) => {
-    el.style.transitionDelay = prefersReducedMotion ? '0s' : `${(index % 4) * 0.08}s`;
+    el.style.transitionDelay = !motionOK() ? '0s' : `${(index % 4) * 0.08}s`;
     revealObserver.observe(el);
 });
 
@@ -90,6 +94,20 @@ const galleryNext = document.querySelector('.gallery-next');
 const galleryProgress = document.querySelector('.gallery-progress span');
 let activeGalleryIndex = 0;
 let galleryFrame = 0;
+let announcedGalleryIndex = 0;
+let galleryUserMoved = false;
+const galleryShell = document.querySelector('.gallery-shell');
+const galleryStatus = document.createElement('p');
+galleryStatus.className = 'visually-hidden';
+galleryStatus.setAttribute('aria-live', 'polite');
+galleryStatus.setAttribute('aria-atomic', 'true');
+if (galleryShell) {
+    galleryShell.setAttribute('role', 'region');
+    galleryShell.setAttribute('aria-roledescription', IS_EN ? 'carousel' : 'カルーセル');
+    galleryShell.setAttribute('aria-label', IS_EN ? 'Screenshots' : 'スクリーンショット');
+    galleryShell.appendChild(galleryStatus);
+}
+const galleryAlt = (index) => (galleryItems[index]?.querySelector('img')?.alt || '').replace(/^(スクリーンショット|Screenshot)[:：]\s*/, '');
 
 const updateGallery = () => {
     if (!galleryTrack || galleryItems.length === 0) return;
@@ -116,6 +134,13 @@ const updateGallery = () => {
     if (galleryProgress) {
         galleryProgress.style.transform = `scaleX(${(activeGalleryIndex + 1) / galleryItems.length})`;
     }
+    // 送った後に「3 / 5枚目」を読み上げる（ページ読み込み直後は読まない）
+    if (galleryUserMoved && activeGalleryIndex !== announcedGalleryIndex) {
+        announcedGalleryIndex = activeGalleryIndex;
+        const n = activeGalleryIndex + 1;
+        const total = galleryItems.length;
+        galleryStatus.textContent = IS_EN ? `Screenshot ${n} of ${total}: ${galleryAlt(activeGalleryIndex)}` : `スクリーンショット ${total}枚中${n}枚目：${galleryAlt(activeGalleryIndex)}`;
+    }
 };
 
 const scheduleGalleryUpdate = () => {
@@ -124,9 +149,10 @@ const scheduleGalleryUpdate = () => {
 };
 
 const showGalleryItem = (index) => {
+    galleryUserMoved = true;
     const targetIndex = Math.max(0, Math.min(index, galleryItems.length - 1));
     galleryItems[targetIndex]?.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        behavior: motionOK() ? 'smooth' : 'auto',
         block: 'nearest',
         inline: 'center'
     });
@@ -136,6 +162,9 @@ galleryPrev?.addEventListener('click', () => showGalleryItem(activeGalleryIndex 
 galleryNext?.addEventListener('click', () => showGalleryItem(activeGalleryIndex + 1));
 
 galleryTrack?.addEventListener('scroll', scheduleGalleryUpdate, { passive: true });
+['pointerdown', 'wheel', 'touchstart'].forEach((type) => {
+    galleryTrack?.addEventListener(type, () => { galleryUserMoved = true; }, { passive: true });
+});
 galleryTrack?.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
@@ -212,7 +241,7 @@ const openLightbox = (item) => {
 galleryItems.forEach((item, index) => {
     item.setAttribute('role', 'button');
     item.setAttribute('tabindex', '0');
-    item.setAttribute('aria-label', IS_EN ? `View screenshot ${index + 1}` : `スクリーンショット ${index + 1} を拡大表示`);
+    item.setAttribute('aria-label', IS_EN ? `Enlarge screenshot ${index + 1}: ${galleryAlt(index)}` : `スクリーンショット ${index + 1} を拡大表示：${galleryAlt(index)}`);
 
     item.addEventListener('click', () => openLightbox(item));
     item.addEventListener('keydown', (event) => {
@@ -239,6 +268,26 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// ── SAN値メーター＋画面の縁の赤い滲み（装飾。読み上げ対象外） ──
+const fxVignette = document.createElement('div');
+fxVignette.className = 'fx-vignette';
+fxVignette.setAttribute('aria-hidden', 'true');
+const sanMeter = document.createElement('div');
+sanMeter.className = 'san-meter';
+sanMeter.setAttribute('aria-hidden', 'true');
+sanMeter.innerHTML = '<span class="san-meter-label">SAN</span><span class="san-meter-value">99</span><span class="san-meter-bar"><span></span></span>';
+document.body.append(fxVignette, sanMeter);
+const sanValueEl = sanMeter.querySelector('.san-meter-value');
+let lastSan = -1;
+function updateSanMeter(progress) {
+    const san = Math.max(0, Math.round(99 * (1 - progress)));
+    if (san === lastSan) return;
+    lastSan = san;
+    sanValueEl.textContent = String(san).padStart(2, '0');
+    sanMeter.classList.toggle('is-low', san <= 30);
+    sanMeter.classList.toggle('is-critical', san <= 10);
+}
+
 // ── smooth nav highlight ──
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
@@ -258,6 +307,7 @@ const updateNavigation = () => {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
     document.documentElement.style.setProperty('--scroll-progress', progress.toString());
+    updateSanMeter(progress);
 };
 
 window.addEventListener('scroll', updateNavigation, { passive: true });
@@ -301,13 +351,13 @@ const startSplash = () => {
     Promise.race([logoReady, timeout]).then(() => {
         setTimeout(() => {
             splashLogo.classList.add('show');
-        }, prefersReducedMotion ? 0 : 250);
+        }, motionOK() ? 250 : 0);
 
         setTimeout(() => {
             splash.classList.add('loaded');
             document.body.classList.remove('no-scroll');
             try { sessionStorage.setItem(SPLASH_SEEN_KEY, '1'); } catch (e) { /* ignore */ }
-        }, prefersReducedMotion ? 0 : 2200);
+        }, motionOK() ? 2200 : 0);
     });
 };
 
@@ -379,20 +429,79 @@ window.addEventListener('resize', () => {
     }
 }, { passive: true });
 
-// ── system videos: play only while visible ──
-const systemVideos = document.querySelectorAll('.system-video');
-if (systemVideos.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver((entries) => {
+// ── system videos: 見えている間だけ再生。一時停止ボタン付き ──
+const systemVideos = Array.from(document.querySelectorAll('.system-video'));
+const pauseIcon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const playIcon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>';
+
+const updateVideoButton = (video) => {
+    const button = video._toggleButton;
+    if (!button) return;
+    const playing = !video.paused;
+    const action = IS_EN ? (playing ? 'Pause' : 'Play') : (playing ? '一時停止' : '再生');
+    button.innerHTML = `${playing ? pauseIcon : playIcon}<span>${action}</span>`;
+    button.setAttribute('aria-label', IS_EN ? `${action} ${video._label} video` : `${video._label}の動画を${action}`);
+};
+
+systemVideos.forEach((video) => {
+    const row = video.closest('.system-row');
+    video._label = row?.querySelector('.system-name')?.textContent.trim() || (IS_EN ? 'gameplay' : 'プレイ');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'video-toggle';
+    video._toggleButton = button;
+    video.insertAdjacentElement('afterend', button);
+    button.addEventListener('click', () => {
+        if (video.paused) {
+            video.dataset.userPaused = '';
+            video.play().catch(() => {});
+        } else {
+            video.dataset.userPaused = '1';
+            video.pause();
+        }
+    });
+    video.addEventListener('play', () => updateVideoButton(video));
+    video.addEventListener('pause', () => updateVideoButton(video));
+    updateVideoButton(video);
+});
+
+let videoObserver = null;
+if (systemVideos.length && 'IntersectionObserver' in window) {
+    videoObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             const video = entry.target;
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting && motionOK() && !video.dataset.userPaused) {
                 video.play().catch(() => {});
-            } else {
+            } else if (!entry.isIntersecting) {
                 video.pause();
             }
         });
     }, { threshold: 0.35 });
     systemVideos.forEach((video) => videoObserver.observe(video));
-} else {
-    systemVideos.forEach((video) => { video.controls = true; });
+}
+
+// ── 「演出を減らす」スイッチ ──
+const fxToggle = document.querySelector('.fx-toggle');
+const updateFxToggle = () => {
+    if (!fxToggle) return;
+    const off = isFxOff();
+    fxToggle.setAttribute('aria-pressed', String(off));
+    const state = fxToggle.querySelector('.fx-toggle-state');
+    if (state) state.textContent = off ? 'OFF' : 'ON';
+};
+if (fxToggle) {
+    fxToggle.hidden = false;
+    updateFxToggle();
+    fxToggle.addEventListener('click', () => {
+        const off = !isFxOff();
+        rootEl.classList.toggle('fx-off', off);
+        try { localStorage.setItem('rcd-fx', off ? 'off' : 'on'); } catch (e) { /* ignore */ }
+        updateFxToggle();
+        if (off) {
+            systemVideos.forEach((video) => { if (!video.paused) video.pause(); });
+        } else if (videoObserver) {
+            // 見えている動画の再生を再判定する
+            systemVideos.forEach((video) => { videoObserver.unobserve(video); videoObserver.observe(video); });
+        }
+    });
 }
