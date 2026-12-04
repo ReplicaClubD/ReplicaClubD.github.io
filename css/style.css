@@ -293,7 +293,62 @@ nav::after {
   50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
 }
 
-.hero-content.sp-layout { display: none; }
+/* PC: ロゴ・コピーは keyArt_PC.jpg に描画済み。テキストは読み上げ/SEO用に視覚的に隠す */
+.hero-content.sp-layout {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-content.pc-layout { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+
+/* body.bg-pc の background-size: cover と同じ 16:9 枠。中の要素を絵の座標で配置する */
+.hero-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78vh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+
+.hero-cta {
+  position: absolute;
+  left: 73.6%;
+  top: 77%;
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .85rem 1.7rem .85rem 1.3rem;
+  color: var(--ivory);
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  background: linear-gradient(135deg, rgba(116, 18, 38, .78), rgba(13, 10, 15, .72));
+  border: 1px solid var(--line-red);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .04);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: translateX(-50%);
+  transition: background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease);
+}
+
+.hero-cta:hover {
+  background: linear-gradient(135deg, rgba(228, 38, 63, .88), rgba(116, 18, 38, .82));
+  border-color: var(--crimson);
+  box-shadow: 0 14px 42px rgba(228, 38, 63, .35), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.hero-cta-icon { flex: 0 0 auto; color: var(--crimson); transition: color .4s var(--ease); }
+.hero-cta:hover .hero-cta-icon { color: var(--ivory); }
+.hero-cta-text { display: flex; flex-direction: column; line-height: 1.35; }
+.hero-cta-label { font-family: 'Noto Serif JP', serif; font-size: .92rem; font-weight: 600; letter-spacing: .12em; }
+.hero-cta-sub { color: rgba(241, 238, 233, .62); font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .28em; }
 .eyebrow { color: var(--ivory); font-family: 'Noto Serif JP', serif; font-size: .7rem; letter-spacing: .38em; }
 .hero-desc { color: rgba(255, 255, 255, .82); font-family: 'Noto Serif JP', serif; font-size: .9rem; line-height: 2; letter-spacing: .05em; }
 h1.title { color: var(--ivory); font-family: 'Cinzel', serif; font-size: clamp(2.45rem, 8vw, 6.5rem); font-weight: 600; line-height: .95; letter-spacing: .02em; }
@@ -524,7 +579,7 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
   body.bg-sp::after { background-size: auto 100svh; }
   #hero::before { background: linear-gradient(180deg, rgba(3, 2, 4, .22), transparent 22%, transparent 56%, rgba(3, 2, 4, .88) 100%), repeating-linear-gradient(0deg, transparent 0 4px, rgba(255, 255, 255, .012) 5px); }
   #hero::after { right: 1.25rem; bottom: 1.5rem; height: 56px; }
-  .hero-content.sp-layout { position: absolute; inset: 0; z-index: 2; display: flex !important; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(66px + 3vh) 1.25rem 7vh; text-align: center; }
+  .hero-content.sp-layout { position: absolute; inset: 0; z-index: 2; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal; display: flex !important; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(66px + 3vh) 1.25rem 7vh; text-align: center; }
   .sp-text-top, .sp-text-bottom { width: 100%; }
   .eyebrow { font-size: clamp(.56rem, 1.8vw, .7rem); letter-spacing: .31em; text-shadow: 0 2px 12px #000; }
   h1.title { margin-bottom: .7rem; font-size: clamp(2rem, 8vw, 4rem); text-shadow: 0 3px 24px rgba(0, 0, 0, .72); }
