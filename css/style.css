@@ -766,7 +766,7 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
   .characters-grid { grid-template-columns: 1fr; }
 }
 
-/* ── 世界観演出（フィルム粒子・周辺減光・SAN値・見出しの崩れ） ── */
+/* ── 世界観演出（フィルム粒子・周辺減光・見出しの崩れ） ── */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* フィルム粒子：PCのみ8fps程度でちらつかせる（スマホは静止のまま） */
@@ -787,19 +787,6 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
 .fx-vignette { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: radial-gradient(ellipse 120% 95% at 50% 50%, transparent 62%, rgba(0, 0, 0, .42) 100%); }
 .fx-vignette::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 115% 100% at 50% 50%, transparent 58%, rgba(150, 12, 32, .5) 86%, rgba(200, 20, 46, .85) 100%); opacity: calc(var(--scroll-progress) * .8); }
 @media (max-width: 620px) { .fx-vignette::after { opacity: calc(var(--scroll-progress) * .45); } }
-
-/* SAN値メーター */
-.san-meter { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); left: 1rem; z-index: 95; display: flex; align-items: center; gap: .5rem; padding: .35rem .7rem .35rem .6rem; border: 1px solid rgba(235, 223, 222, .18); border-left: 2px solid var(--cyan); background: rgba(5, 4, 7, .78); color: var(--ivory); font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .18em; line-height: 1; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: border-color .4s ease, color .4s ease; }
-.san-meter-label { color: var(--muted); font-weight: 600; }
-.san-meter-value { min-width: 2ch; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
-.san-meter-bar { position: relative; width: 56px; height: 2px; background: rgba(255, 255, 255, .14); }
-.san-meter-bar > span { position: absolute; inset: 0; background: var(--cyan); transform: scaleX(calc(1 - var(--scroll-progress))); transform-origin: left; }
-.san-meter.is-low { border-left-color: var(--crimson); }
-.san-meter.is-low .san-meter-value { color: #ff5a6e; }
-.san-meter.is-low .san-meter-bar > span { background: var(--crimson); }
-.san-meter.is-critical .san-meter-value { animation: sanPulse 1.6s ease-in-out infinite; }
-@keyframes sanPulse { 50% { opacity: .45; text-shadow: 0 0 10px rgba(228, 38, 63, .9); } }
-@media (max-width: 620px) { .san-meter { left: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); padding: .3rem .55rem; font-size: .72rem; } .san-meter-bar { width: 36px; } }
 
 /* 見出しが出るとき一瞬だけ崩れて戻る（テキスト自体は変えない） */
 .js .section-title.reveal.visible { animation: sanGlitch .85s linear .35s 1; }
@@ -827,7 +814,6 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
 .fx-off, .fx-off .screenshots-grid { scroll-behavior: auto; }
 .fx-off body::before { animation: none; inset: 0; }
 .fx-off .fx-vignette::after,
-.fx-off .san-meter,
 .fx-off #transition-overlay { display: none; }
 .fx-off .js .section-title.reveal.visible,
 .js.fx-off .section-title.reveal.visible { animation: none; }
@@ -835,7 +821,7 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none !important; inset: 0 !important; }
-  .js .section-title.reveal.visible, .san-meter-value { animation: none !important; }
+  .js .section-title.reveal.visible { animation: none !important; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;

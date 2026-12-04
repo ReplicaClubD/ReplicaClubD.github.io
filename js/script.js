@@ -268,25 +268,11 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// ── SAN値メーター＋画面の縁の赤い滲み（装飾。読み上げ対象外） ──
+// ── 画面の縁の赤い滲み（装飾。読み上げ対象外） ──
 const fxVignette = document.createElement('div');
 fxVignette.className = 'fx-vignette';
 fxVignette.setAttribute('aria-hidden', 'true');
-const sanMeter = document.createElement('div');
-sanMeter.className = 'san-meter';
-sanMeter.setAttribute('aria-hidden', 'true');
-sanMeter.innerHTML = '<span class="san-meter-label">SAN</span><span class="san-meter-value">99</span><span class="san-meter-bar"><span></span></span>';
-document.body.append(fxVignette, sanMeter);
-const sanValueEl = sanMeter.querySelector('.san-meter-value');
-let lastSan = -1;
-function updateSanMeter(progress) {
-    const san = Math.max(0, Math.round(99 * (1 - progress)));
-    if (san === lastSan) return;
-    lastSan = san;
-    sanValueEl.textContent = String(san).padStart(2, '0');
-    sanMeter.classList.toggle('is-low', san <= 30);
-    sanMeter.classList.toggle('is-critical', san <= 10);
-}
+document.body.append(fxVignette);
 
 // ── smooth nav highlight ──
 const sections = document.querySelectorAll('section[id]');
@@ -307,7 +293,6 @@ const updateNavigation = () => {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
     document.documentElement.style.setProperty('--scroll-progress', progress.toString());
-    updateSanMeter(progress);
 };
 
 window.addEventListener('scroll', updateNavigation, { passive: true });
