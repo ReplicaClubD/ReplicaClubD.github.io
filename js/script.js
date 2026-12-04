@@ -259,7 +259,7 @@ document.querySelectorAll('.yt-facade').forEach((facade) => {
     facade.addEventListener('click', () => {
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-        iframe.title = 'YouTube video player';
+        iframe.title = facade.dataset.title || 'YouTube video player';
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
         facade.replaceWith(iframe);
