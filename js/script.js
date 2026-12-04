@@ -103,6 +103,7 @@ window.addEventListener('scroll', () => {
     if (!heroContent) return;
     const opacity = Math.max(1 - window.scrollY / 400, 0);
     heroContent.style.opacity = opacity.toString();
+    heroContent.style.visibility = opacity === 0 ? 'hidden' : '';
 }, { passive: true });
 
 // ── lightbox ──
