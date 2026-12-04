@@ -160,10 +160,11 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600;700&display=swap" />
   <link rel="preload" as="image" href="img/keyArt_PC.webp" type="image/webp" media="(min-width: 1025px)" />
   <link rel="preload" as="image" href="img/keyArt.webp" type="image/webp" media="(max-width: 1024px)" />
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
   <link rel="stylesheet" href="css/lang.css?v=1" />
   <script>
     document.documentElement.classList.add('js');
+    try { var fx = localStorage.getItem('rcd-fx'); if (fx === 'off' || (fx === null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('fx-off'); } catch (e) {}
     try { if (sessionStorage.getItem('rcd-splash-seen')) document.documentElement.classList.add('skip-splash'); } catch (e) {}
   </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -203,6 +204,7 @@
       <li><a href="#screenshots">Gallery<span class="nav-ja">スクリーンショット</span></a></li>
       <li><a href="#characters">Cast<span class="nav-ja">登場人物</span></a></li>
       <li><a href="#links">Links<span class="nav-ja">SNS・リンク</span></a></li>
+      <li class="fx-toggle-item"><button class="fx-toggle" type="button" aria-pressed="false" hidden><span class="fx-toggle-en" lang="en">FX</span><span class="fx-toggle-state" aria-hidden="true">ON</span><span class="nav-ja">演出を減らす</span></button></li>
       <li class="lang-switch-item"><a class="lang-switch" href="en/" hreflang="en" lang="en">EN</a></li>
     </ul>
   </nav>
@@ -243,7 +245,7 @@
           </svg>
           <span class="hero-cta-text">
             <span class="hero-cta-label">Steamでウィッシュリスト登録</span>
-            <span class="hero-cta-sub">Wishlist on Steam</span>
+            <span class="hero-cta-sub" aria-hidden="true">Wishlist on Steam</span>
           </span>
         </a>
       </div>
@@ -252,7 +254,7 @@
 
   <section id="news">
     <div class="container">
-      <p class="section-label reveal">News</p>
+      <p class="section-label reveal" aria-hidden="true">News</p>
       <h2 class="section-title reveal">お知らせ</h2>
       <div class="section-divider reveal"></div>
       <div class="news-feature reveal" id="crowdfunding">
@@ -263,7 +265,7 @@
           <span class="news-date-start">START</span>
         </time>
         <div class="news-body">
-          <p class="news-kicker">Crowdfunding</p>
+          <p class="news-kicker" aria-hidden="true">Crowdfunding</p>
           <h3 class="news-title">クラウドファンディング開始</h3>
           <p class="news-text">
             12月9日より、CAMPFIREにてクラウドファンディングを開始します。<br>
@@ -273,7 +275,7 @@
           <div class="news-actions">
             <a href="https://camp-fire.jp/projects/995501/view" class="news-cta" target="_blank" rel="noopener">
               <span class="news-cta-label">CAMPFIREで見る</span>
-              <span class="news-cta-sub">Support on CAMPFIRE</span>
+              <span class="news-cta-sub" aria-hidden="true">Support on CAMPFIRE</span>
             </a>
             <a href="https://x.com/Dysphoria96" class="news-link" target="_blank" rel="noopener">
               Xで最新情報をチェック
@@ -293,7 +295,7 @@
 
   <section id="about">
     <div class="container">
-      <p class="section-label reveal">Story</p>
+      <p class="section-label reveal" aria-hidden="true">Story</p>
       <h2 class="section-title reveal">あらすじ</h2>
       <div class="section-divider reveal"></div>
       <div class="about-grid">
@@ -328,7 +330,7 @@
 
   <section id="system">
     <div class="container">
-      <p class="section-label reveal">System</p>
+      <p class="section-label reveal" aria-hidden="true">System</p>
       <h2 class="section-title system-heading reveal">正気を保つか、失って見えるものか。<br class="pc-br">あなたはどちらを信じるか。</h2>
       <div class="section-divider reveal"></div>
       <div class="system-list">
@@ -341,7 +343,7 @@
             </video>
           </div>
           <div class="system-text reveal">
-            <p class="system-en">Exploration</p>
+            <p class="system-en" aria-hidden="true">Exploration</p>
             <h3 class="system-name">探索</h3>
             <p class="system-catch"><em>SAN値</em>によって見えるものが変わる街</p>
             <p class="system-desc">画面上のオブジェクトを調べ、調査を進めるほどSAN値チェックが発生。<br>失敗すればより多く正気を削られ、推理へとつながる「欠片」が手に入る。</p>
@@ -356,7 +358,7 @@
             </video>
           </div>
           <div class="system-text reveal">
-            <p class="system-en">Deduction</p>
+            <p class="system-en" aria-hidden="true">Deduction</p>
             <h3 class="system-name">推理</h3>
             <p class="system-catch">探索で得た情報を糧に<em>罪</em>を描け！</p>
             <p class="system-desc">探索で集めた記憶の欠片を、額縁の中にはめ直していく。<br>「どこで起きたのか」「そこに何が残されていたのか」――<br>問いに答えるたび、事件が一枚の絵として浮かび上がる。</p>
@@ -371,7 +373,7 @@
             </video>
           </div>
           <div class="system-text reveal">
-            <p class="system-en">Battle</p>
+            <p class="system-en" aria-hidden="true">Battle</p>
             <h3 class="system-name">戦闘</h3>
             <p class="system-catch"><em>ダイス</em>が勝敗を分けるカードバトル</p>
             <p class="system-desc">カードを3枚選び、3D6・2D10……TRPGさながらにダイスを振って戦う。<br>SAN値を失うほど文字は崩れ、技は書き換わっていく。</p>
@@ -384,7 +386,7 @@
 
   <section id="movie">
     <div class="container">
-      <p class="section-label reveal">Movie</p>
+      <p class="section-label reveal" aria-hidden="true">Movie</p>
       <h2 class="section-title reveal">プロモーションビデオ</h2>
       <div class="section-divider reveal"></div>
       <div class="movie-wrapper reveal">
@@ -401,7 +403,7 @@
 
   <section id="screenshots">
     <div class="container">
-      <p class="section-label reveal">Gallery</p>
+      <p class="section-label reveal" aria-hidden="true">Gallery</p>
       <h2 class="section-title reveal">スクリーンショット</h2>
       <div class="section-divider reveal"></div>
       <div class="gallery-shell reveal">
@@ -446,7 +448,7 @@
 
   <section id="characters">
     <div class="container">
-      <p class="section-label reveal">Cast</p>
+      <p class="section-label reveal" aria-hidden="true">Cast</p>
       <h2 class="section-title reveal">登場人物</h2>
       <div class="section-divider reveal"></div>
       <div class="characters-grid">
@@ -500,7 +502,7 @@
 
   <section id="links">
     <div class="container">
-      <p class="section-label reveal">Connect</p>
+      <p class="section-label reveal" aria-hidden="true">Connect</p>
       <h2 class="section-title reveal">SNS / Links</h2>
       <div class="section-divider reveal"></div>
       <div class="links-grid">
@@ -614,7 +616,7 @@
     <p class="footer-copy">&copy; 2026 Replica Club Project. All rights reserved.</p>
   </footer>
 
-  <script src="js/script.js?v=9" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="js/script.js?v=10" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 
 </html>
