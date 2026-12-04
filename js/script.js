@@ -15,10 +15,54 @@ const hasSeenSplash = (() => {
 })();
 const skipIntro = new URLSearchParams(window.location.search).has('skipIntro') || hasSeenSplash;
 
+// スクロール禁止はJSが動くときだけ付ける（JS失敗時にスクロール不能にならないように）
 if (skipIntro) {
     const splash = document.getElementById('splash');
     if (splash) splash.style.display = 'none';
-    document.body.classList.remove('no-scroll');
+} else {
+    document.body.classList.add('no-scroll');
+}
+
+// ── mobile navigation (hamburger) ──
+const siteNav = document.querySelector('nav');
+const navToggle = document.querySelector('.nav-toggle');
+const navMenu = document.getElementById('nav-menu');
+const mobileNavQuery = window.matchMedia('(max-width: 620px)');
+
+const setNavOpen = (open) => {
+    if (!siteNav || !navToggle) return;
+    siteNav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+};
+
+if (siteNav && navToggle && navMenu) {
+    siteNav.classList.add('nav-enhanced');
+    navToggle.hidden = false;
+    setNavOpen(false);
+
+    navToggle.addEventListener('click', () => {
+        setNavOpen(!siteNav.classList.contains('is-open'));
+    });
+    navMenu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setNavOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+        if (siteNav.classList.contains('is-open') && !siteNav.contains(event.target)) setNavOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+            setNavOpen(false);
+            navToggle.focus();
+        }
+    });
+    // メニューを閉じたままTabで隠れたリンクに入らないよう、閉じたら外へ出たときも閉じる
+    navMenu.addEventListener('focusout', (event) => {
+        if (mobileNavQuery.matches && !siteNav.contains(event.relatedTarget)) setNavOpen(false);
+    });
+    const onNavQueryChange = () => { if (!mobileNavQuery.matches) setNavOpen(false); };
+    if (mobileNavQuery.addEventListener) mobileNavQuery.addEventListener('change', onNavQueryChange);
+    else if (mobileNavQuery.addListener) mobileNavQuery.addListener(onNavQueryChange);
 }
 
 // ── scroll reveal ──
@@ -114,55 +158,84 @@ window.addEventListener('scroll', () => {
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxClose = document.getElementById('lightbox-close');
+const lightboxBackground = [document.querySelector('main'), siteNav, document.querySelector('footer'), document.querySelector('.skip-link')].filter(Boolean);
+let lightboxReturnFocus = null;
 
-const closeLightbox = () => {
-    if (lightbox) {
-        lightbox.classList.remove('active');
-        lightbox.setAttribute('aria-hidden', 'true');
-    }
-    document.body.classList.remove('no-scroll');
+const isLightboxOpen = () => Boolean(lightbox && lightbox.classList.contains('active'));
+
+// srcset のうち一番大きい画像を拡大表示に使う
+const largestSrc = (img) => {
+    const candidates = (img.getAttribute('srcset') || '')
+        .split(',')
+        .map((entry) => entry.trim().split(/\s+/))
+        .filter((parts) => parts[0])
+        .map(([url, width]) => ({ url, width: parseInt(width, 10) || 0 }));
+    if (!candidates.length) return img.currentSrc || img.src;
+    return candidates.sort((a, b) => b.width - a.width)[0].url;
 };
 
-document.querySelectorAll('.screenshot-item').forEach((item, index) => {
+const setBackgroundInert = (inert) => {
+    lightboxBackground.forEach((el) => {
+        if (inert) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+    });
+};
+
+const closeLightbox = () => {
+    if (!isLightboxOpen()) return;
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    setBackgroundInert(false);
+    document.body.classList.remove('no-scroll');
+    if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') {
+        lightboxReturnFocus.focus({ preventScroll: true });
+    }
+    lightboxReturnFocus = null;
+};
+
+const openLightbox = (item) => {
+    if (!lightbox || !lightboxImg) return;
+    const img = item.querySelector('img');
+    if (img) {
+        lightboxImg.src = largestSrc(img);
+        lightboxImg.alt = img.alt;
+    }
+    lightboxReturnFocus = item;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    setBackgroundInert(true);
+    document.body.classList.add('no-scroll');
+    lightboxClose?.focus();
+};
+
+galleryItems.forEach((item, index) => {
     item.setAttribute('role', 'button');
     item.setAttribute('tabindex', '0');
     item.setAttribute('aria-label', `スクリーンショット ${index + 1} を拡大表示`);
 
-    const openLightbox = () => {
-        const img = item.querySelector('img');
-        if (img && lightboxImg) {
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt;
-        }
-        if (lightbox) {
-            lightbox.classList.add('active');
-            lightbox.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('no-scroll');
-            lightboxClose?.focus();
-        }
-    };
-
-    item.addEventListener('click', openLightbox);
+    item.addEventListener('click', () => openLightbox(item));
     item.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            openLightbox();
+            openLightbox(item);
         }
     });
 });
 
-if (lightboxClose) {
-    lightboxClose.addEventListener('click', closeLightbox);
-}
-
-if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-    });
-}
+lightboxClose?.addEventListener('click', closeLightbox);
+lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+});
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+    if (!isLightboxOpen()) return;
+    if (e.key === 'Escape') {
+        closeLightbox();
+    } else if (e.key === 'Tab') {
+        // フォーカスをダイアログ内（閉じるボタン）に閉じ込める
+        e.preventDefault();
+        lightboxClose?.focus();
+    }
 });
 
 // ── smooth nav highlight ──
