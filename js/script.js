@@ -88,8 +88,10 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, revealObserverOptions);
 
 document.querySelectorAll('.reveal').forEach((el, index) => {
-    el.style.transitionDelay = !motionOK() ? '0s' : `${(index % 4) * 0.08}s`;
-    const target = el.matches('.system-media, .about-image-placeholder') ? el.parentElement : el;
+    const isWipe = el.matches('.system-media, .about-image-placeholder');
+    // 幕開きは赤い線のアニメと同期させるため、ずらし時間を付けない
+    el.style.transitionDelay = (!motionOK() || isWipe) ? '0s' : `${(index % 4) * 0.08}s`;
+    const target = isWipe ? el.parentElement : el;
     if (!revealTargets.has(target)) revealTargets.set(target, []);
     revealTargets.get(target).push(el);
     revealObserver.observe(target);
@@ -510,11 +512,11 @@ const isPcWidth = () => window.innerWidth > 1024;
 
 // 背景の大きな英字（セクションラベルを流用）
 const ghostWords = [];
-document.querySelectorAll('section[id]:not(#hero)').forEach((section, index) => {
+document.querySelectorAll('section[id]:not(#hero)').forEach((section) => {
     const label = section.querySelector('.section-label');
     if (!label) return;
     const word = document.createElement('span');
-    word.className = index % 2 ? 'ghost-word is-left' : 'ghost-word';
+    word.className = 'ghost-word';
     word.setAttribute('aria-hidden', 'true');
     word.textContent = label.textContent.trim();
     section.prepend(word);
@@ -554,12 +556,12 @@ const ash = (() => {
             x: Math.random() * width,
             y: anywhere ? Math.random() * height : height + 12,
             z,
-            r: 0.5 + z * z * 2.6,
-            vy: 10 + z * 34,
+            r: 0.4 + z * z * 2,
+            vy: 6 + z * 22,
             vx: (Math.random() - 0.5) * 8,
             phase: Math.random() * Math.PI * 2,
-            ember: Math.random() < 0.3,
-            alpha: 0.18 + z * 0.5
+            ember: Math.random() < 0.18,
+            alpha: 0.12 + z * 0.42
         };
     };
 
@@ -570,7 +572,7 @@ const ash = (() => {
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = window.innerWidth <= 620 ? 24 : isPcWidth() ? 60 : 36;
+        const count = window.innerWidth <= 620 ? 16 : isPcWidth() ? 38 : 26;
         particles = Array.from({ length: count }, () => make(true));
     };
 
@@ -584,15 +586,15 @@ const ash = (() => {
         ctx.clearRect(0, 0, width, height);
         particles.forEach((p, i) => {
             p.y -= p.vy * dt;
-            p.x += (p.vx + Math.sin(t * 0.7 + p.phase) * 10 * (0.4 + p.z)) * dt;
+            p.x += (p.vx + Math.sin(t * 0.5 + p.phase) * 7 * (0.4 + p.z)) * dt;
             if (p.y < -12 || p.x < -20 || p.x > width + 20) particles[i] = Object.assign(p, make(false));
             const x = p.x - pointer.sx * p.z * 26;
             const y = p.y - pointer.sy * p.z * 16;
             const a = p.alpha * (0.7 + 0.3 * Math.sin(t * 2 + p.phase));
             if (p.ember) {
-                ctx.fillStyle = `rgba(228, 38, 63, ${(a * 0.25).toFixed(3)})`;
+                ctx.fillStyle = `rgba(228, 38, 63, ${(a * 0.18).toFixed(3)})`;
                 ctx.beginPath();
-                ctx.arc(x, y, p.r * 3.2, 0, Math.PI * 2);
+                ctx.arc(x, y, p.r * 2.6, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.fillStyle = `rgba(255, 120, 110, ${a.toFixed(3)})`;
             } else {
@@ -697,15 +699,15 @@ const setupTilt = (el, max, glare) => {
         if (max) {
             el.style.setProperty('--rx', `${((0.5 - y) * max).toFixed(2)}deg`);
             el.style.setProperty('--ry', `${((x - 0.5) * max).toFixed(2)}deg`);
-            el.style.setProperty('--ix', `${((0.5 - x) * 16).toFixed(1)}px`);
-            el.style.setProperty('--iy', `${((0.5 - y) * 12).toFixed(1)}px`);
+            el.style.setProperty('--ix', `${((0.5 - x) * 10).toFixed(1)}px`);
+            el.style.setProperty('--iy', `${((0.5 - y) * 8).toFixed(1)}px`);
         }
     }, { passive: true });
     el.addEventListener('pointerleave', reset);
     tiltItems.push(reset);
 };
-document.querySelectorAll('.character-card').forEach((el) => setupTilt(el, 12, true));
-document.querySelectorAll('.system-media').forEach((el) => setupTilt(el, 5, false));
+document.querySelectorAll('.character-card').forEach((el) => setupTilt(el, 7, true));
+document.querySelectorAll('.system-media').forEach((el) => setupTilt(el, 3, false));
 document.querySelectorAll('.link-card').forEach((el) => setupTilt(el, 0, false));
 
 // 「演出を減らす」切り替え時に呼ぶ
