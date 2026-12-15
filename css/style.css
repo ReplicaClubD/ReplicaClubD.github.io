@@ -829,16 +829,9 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
   }
 }
 
-/* ── 奥行きと動き：灰の粒子・キーアートの視差・背景の大きな英字・カードの傾き ── */
-/* JS（script.js の「奥行き演出」）が --hx/--hy/--hp/--gp/--rx/--ry などを入れる。演出オフでは全部止まる */
+/* ── 奥行きと動き：背景の大きな英字・幕開き・カードの傾き（トップ画面は揺らさない） ── */
+/* JS（script.js の「奥行き演出」）が --hp/--gp/--rx/--ry などを入れる。演出オフでは全部止まる */
 
-/* ヒーロー：キーアートがマウスに合わせてわずかにずれる（PCのみ） */
-@media (min-width: 1025px) {
-  .js body.bg-pc::after { transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1.04); transition: transform 1.1s var(--ease); }
-  .js .hero-stage { translate: var(--hx, 0px) var(--hy, 0px); scale: 1.04; transition: translate 1.1s var(--ease); }
-}
-/* 舞い上がる灰。スクロールすると本文より速く上へ流れる */
-.hero-ash { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; translate: 0 calc(var(--hp, 0) * -28vh); }
 /* スクロールでヒーローが闇に沈む */
 .hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5, 4, 7, .2), var(--ink) 92%); opacity: calc(var(--hp, 0) * .9); }
 
@@ -912,18 +905,16 @@ section:not(#hero) { counter-increment: rcd-section; }
 .link-info { position: relative; }
 
 /* 演出オフ・動きを減らす設定では止める */
-.fx-off .hero-ash, .fx-off .hero-shade, .fx-off .card-glare { display: none; }
-.fx-off body.bg-pc::after { transform: none; }
-.fx-off .hero-stage { translate: none; scale: none; }
+.fx-off .hero-shade, .fx-off .card-glare { display: none; }
 .fx-off .ghost-word { translate: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-ash, .hero-shade, .card-glare { display: none; }
+  .hero-shade, .card-glare { display: none; }
   .ghost-word { translate: none; }
 }
 
 /* ハイコントラスト（Windowsの強制カラー）：装飾を消して枠線を出す */
 @media (forced-colors: active) {
-  .ghost-word, .hero-ash, .hero-shade, .card-glare, .fx-vignette, body::before { display: none; }
+  .ghost-word, .hero-shade, .card-glare, .fx-vignette, body::before { display: none; }
   .hero-cta, .news-cta, .cf-ribbon, .gallery-control, .video-toggle, .fx-toggle, .link-card, .character-card { border: 1px solid CanvasText; }
   .section-divider { background: CanvasText; }
 }
