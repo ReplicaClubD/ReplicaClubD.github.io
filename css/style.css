@@ -551,12 +551,11 @@ section:not(#hero)::before {
 
 /* ── cast ─────────────────────────────────────────── */
 .characters-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.5rem); padding-bottom: 2rem; }
-.character-card { position: relative; min-width: 0; aspect-ratio: 2 / 3; border: 1px solid rgba(255, 255, 255, .13); background: #080609; box-shadow: 0 20px 46px rgba(0, 0, 0, .22); overflow: hidden; isolation: isolate; transition: border-color .45s ease, transform .7s var(--ease), box-shadow .55s ease; }
-.character-card:nth-child(even) { transform: translateY(2rem); }
+.character-card { --base: 0px; --lift: 0px; --rx: 0deg; --ry: 0deg; position: relative; min-width: 0; aspect-ratio: 2 / 3; border: 1px solid rgba(255, 255, 255, .13); background: #080609; box-shadow: 0 20px 46px rgba(0, 0, 0, .22); overflow: hidden; isolation: isolate; transform: perspective(1000px) translateY(calc(var(--base) + var(--lift))) rotateX(var(--rx)) rotateY(var(--ry)); transition: border-color .45s ease, transform .7s var(--ease), box-shadow .55s ease; }
+.character-card:nth-child(even) { --base: 2rem; }
 .character-card::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 52%, rgba(4, 3, 5, .25) 62%, rgba(4, 3, 5, .96) 100%); }
 .character-card::after { content: ''; position: absolute; top: 0; left: 0; z-index: 3; width: 2px; height: 0; background: var(--crimson); box-shadow: 0 0 16px rgba(228, 38, 63, .85); transition: height .65s var(--ease); }
-.character-card:hover { z-index: 2; border-color: rgba(228, 38, 63, .58); box-shadow: 0 30px 70px rgba(0, 0, 0, .52); transform: translateY(-10px); }
-.character-card:nth-child(even):hover { transform: translateY(calc(2rem - 10px)); }
+.character-card:hover { z-index: 2; border-color: rgba(228, 38, 63, .58); box-shadow: 0 30px 70px rgba(0, 0, 0, .52); --lift: -6px; }
 .character-card:hover::after { height: 38%; }
 .character-portrait { width: 100%; height: 100%; background: #080609; overflow: hidden; }
 .character-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) contrast(1.04); transition: transform 1s var(--ease), filter .65s ease; }
@@ -652,8 +651,9 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
 }
 
 /* ── motion ───────────────────────────────────────── */
-.js .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s ease, transform 1s var(--ease); }
-.js .reveal.visible { opacity: 1; transform: none; }
+/* 出現は translate で動かす（transform は各要素のホバー・傾き用に空けておく） */
+.js .reveal { opacity: 0; translate: 0 34px; transition: opacity 1s ease, translate 1s var(--ease), transform .55s var(--ease), border-color .45s ease, box-shadow .55s ease, background .45s ease; }
+.js .reveal.visible { opacity: 1; translate: none; }
 
 /* ── responsive ───────────────────────────────────── */
 @media (min-width: 1600px) {
@@ -688,8 +688,7 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
   .system-row.is-reverse .system-media { order: 0; }
   .system-media { width: min(100%, 760px); }
   .pc-br { display: none; }
-  .character-card:nth-child(even) { transform: none; }
-  .character-card:nth-child(even):hover { transform: translateY(-10px); }
+  .character-card:nth-child(even) { --base: 0px; }
 }
 
 @media (max-width: 620px) {
@@ -817,7 +816,7 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
 .fx-off #transition-overlay { display: none; }
 .fx-off .js .section-title.reveal.visible,
 .js.fx-off .section-title.reveal.visible { animation: none; }
-.js.fx-off .reveal { opacity: 1; transform: none; transition: none; }
+.js.fx-off .reveal { opacity: 1; translate: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none !important; inset: 0 !important; }
@@ -828,4 +827,94 @@ footer { position: relative; z-index: 10; padding: 4rem 2rem; border-top: 1px so
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* ── 奥行きと動き：背景の大きな英字・幕開き・カードの傾き（トップ画面は揺らさない） ── */
+/* JS（script.js の「奥行き演出」）が --hp/--gp/--rx/--ry などを入れる。演出オフでは全部止まる */
+
+/* スクロールでヒーローが闇に沈む */
+.hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5, 4, 7, .2), var(--ink) 92%); opacity: calc(var(--hp, 0) * .9); }
+
+/* 各セクション背景の大きな英字（装飾。読み上げ対象外） */
+section:not(#hero) > .container { z-index: 1; }
+.ghost-word {
+  position: absolute;
+  top: clamp(3.2rem, 6.5vw, 6rem);
+  right: -.06em;
+  z-index: 0;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(4.5rem, 15vw, 14rem);
+  font-weight: 400;
+  line-height: .8;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  /* 上から下へ消えていく淡い塗り（輪郭線より静かに見せる） */
+  color: transparent;
+  background: linear-gradient(180deg, rgba(241, 238, 233, .085), rgba(241, 238, 233, 0) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  translate: 0 calc(var(--gp, 0) * 70px);
+}
+@media (max-width: 620px) { .ghost-word { top: 1.4rem; font-size: 23vw; } }
+
+/* セクション番号（01 — NEWS）。装飾ラベルなので読み上げ対象外のまま */
+main { counter-reset: rcd-section; }
+section:not(#hero) { counter-increment: rcd-section; }
+.section-label::before {
+  content: counter(rcd-section, decimal-leading-zero);
+  width: auto;
+  height: auto;
+  padding-right: calc(34px + 1rem);
+  background: linear-gradient(var(--crimson), var(--crimson)) right center / 34px 1px no-repeat;
+  box-shadow: none;
+  color: rgba(241, 238, 233, .5);
+  letter-spacing: .12em;
+}
+
+/* 画像・動画は幕が開くように現れる */
+.js:not(.fx-off) .about-image-placeholder.reveal,
+.js:not(.fx-off) .system-media.reveal { opacity: 1; translate: none; clip-path: inset(-40px 100% -90px -40px); transition: clip-path 1.3s cubic-bezier(.77, 0, .18, 1), transform .5s var(--ease); }
+.js:not(.fx-off) .system-row.is-reverse .system-media.reveal { clip-path: inset(-40px -40px -90px 100%); }
+.js:not(.fx-off) .about-image-placeholder.reveal.visible,
+.js:not(.fx-off) .system-media.reveal.visible,
+.js:not(.fx-off) .system-row.is-reverse .system-media.reveal.visible { clip-path: inset(-40px -40px -90px -40px); }
+
+/* 登場人物：奥から回り込んで現れ、マウスで傾く */
+.js:not(.fx-off) .character-card.reveal:not(.visible) { --ry: -14deg; translate: 0 40px; }
+.js .character-card.is-tilting { transition: transform .35s ease-out, border-color .45s ease, box-shadow .55s ease; transition-delay: 0s !important; }
+.card-glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 236, 230, .18), rgba(228, 38, 63, .05) 30%, transparent 55%); mix-blend-mode: screen; opacity: 0; transition: opacity .45s ease; }
+.is-tilting .card-glare { opacity: 1; }
+.character-card.is-tilting .character-portrait img { transform: scale(1.06) translate(var(--ix, 0px), var(--iy, 0px)); transition: transform .4s ease-out, filter .65s ease; }
+
+/* システム動画：マウスで少し傾く */
+.system-media { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.js:not(.fx-off) .system-media.reveal.is-tilting { transition: clip-path 1.3s cubic-bezier(.77, 0, .18, 1), transform .35s ease-out; }
+/* 幕の端を走る一本の赤い線 */
+.system-media::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; z-index: 3; width: 1px; background: var(--crimson); box-shadow: 0 0 14px rgba(228, 38, 63, .9); opacity: 0; pointer-events: none; }
+.js:not(.fx-off) .system-media.reveal.visible::after { animation: wipeEdge 1.3s cubic-bezier(.77, 0, .18, 1) both; }
+.js:not(.fx-off) .system-row.is-reverse .system-media.reveal.visible::after { animation-name: wipeEdgeReverse; }
+@keyframes wipeEdge { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes wipeEdgeReverse { 0% { left: 100%; opacity: 1; } 85% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+
+/* リンク：カーソル位置に赤い灯り */
+.link-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), rgba(228, 38, 63, .2), transparent 70%); opacity: 0; transition: opacity .4s ease; }
+.link-card.is-tilting::before { opacity: 1; }
+.link-info { position: relative; }
+
+/* 演出オフ・動きを減らす設定では止める */
+.fx-off .hero-shade, .fx-off .card-glare { display: none; }
+.fx-off .ghost-word { translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-shade, .card-glare { display: none; }
+  .ghost-word { translate: none; }
+}
+
+/* ハイコントラスト（Windowsの強制カラー）：装飾を消して枠線を出す */
+@media (forced-colors: active) {
+  .ghost-word, .hero-shade, .card-glare, .fx-vignette, body::before { display: none; }
+  .hero-cta, .news-cta, .cf-ribbon, .gallery-control, .video-toggle, .fx-toggle, .link-card, .character-card { border: 1px solid CanvasText; }
+  .section-divider { background: CanvasText; }
 }

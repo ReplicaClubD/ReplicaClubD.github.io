@@ -72,18 +72,29 @@ if (siteNav && navToggle && navMenu) {
 
 // ── scroll reveal ──
 const revealObserverOptions = { threshold: 0.15 };
+// 幕が開くように出る画像は clip-path で隠れていて交差判定されないため、親要素で判定する
+const revealTargets = new Map();
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
             observer.unobserve(entry.target);
+            (revealTargets.get(entry.target) || []).forEach((el) => {
+                el.classList.add('visible');
+                // 出現後はホバー・傾きが遅れないよう、ずらし時間を外す
+                setTimeout(() => { el.style.transitionDelay = ''; }, 1400);
+            });
         }
     });
 }, revealObserverOptions);
 
 document.querySelectorAll('.reveal').forEach((el, index) => {
-    el.style.transitionDelay = !motionOK() ? '0s' : `${(index % 4) * 0.08}s`;
-    revealObserver.observe(el);
+    const isWipe = el.matches('.system-media, .about-image-placeholder');
+    // 幕開きは赤い線のアニメと同期させるため、ずらし時間を付けない
+    el.style.transitionDelay = (!motionOK() || isWipe) ? '0s' : `${(index % 4) * 0.08}s`;
+    const target = isWipe ? el.parentElement : el;
+    if (!revealTargets.has(target)) revealTargets.set(target, []);
+    revealTargets.get(target).push(el);
+    revealObserver.observe(target);
 });
 
 // ── cinematic gallery ──
@@ -482,6 +493,7 @@ if (fxToggle) {
         rootEl.classList.toggle('fx-off', off);
         try { localStorage.setItem('rcd-fx', off ? 'off' : 'on'); } catch (e) { /* ignore */ }
         updateFxToggle();
+        syncDepthFx();
         if (off) {
             systemVideos.forEach((video) => { if (!video.paused) video.pause(); });
         } else if (videoObserver) {
@@ -490,3 +502,99 @@ if (fxToggle) {
         }
     });
 }
+
+
+// ── 奥行き演出：背景の大きな英字・カードの傾き（トップ画面は揺らさない） ──
+// すべて装飾（aria-hidden）。演出オフ / 動きを減らす設定では止める
+const heroEl = document.getElementById('hero');
+
+// 背景の大きな英字（セクションラベルを流用）
+const ghostWords = [];
+document.querySelectorAll('section[id]:not(#hero)').forEach((section) => {
+    const label = section.querySelector('.section-label');
+    if (!label) return;
+    const word = document.createElement('span');
+    word.className = 'ghost-word';
+    word.setAttribute('aria-hidden', 'true');
+    word.textContent = label.textContent.trim();
+    section.prepend(word);
+    ghostWords.push({ section, word });
+});
+
+// ヒーロー：スクロールで沈む影
+let heroShade = null;
+if (heroEl) {
+    heroShade = document.createElement('div');
+    heroShade.className = 'hero-shade';
+    heroShade.setAttribute('aria-hidden', 'true');
+    heroEl.prepend(heroShade);
+}
+
+// スクロール：ヒーローの沈み込みと大きな英字の視差
+let depthFrame = 0;
+const updateDepth = () => {
+    depthFrame = 0;
+    if (!motionOK()) return;
+    const vh = window.innerHeight;
+    // 先にまとめて測ってから書き込む（レイアウトの再計算を避ける）
+    const reads = ghostWords.map(({ section }) => section.getBoundingClientRect());
+    rootEl.style.setProperty('--hp', Math.min(window.scrollY / vh, 1).toFixed(3));
+    reads.forEach((rect, i) => {
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        const progress = ((rect.top + rect.height / 2) - vh / 2) / (vh / 2 + rect.height / 2);
+        ghostWords[i].word.style.setProperty('--gp', Math.max(-1, Math.min(1, progress)).toFixed(3));
+    });
+};
+const requestDepth = () => { if (!depthFrame) depthFrame = window.requestAnimationFrame(updateDepth); };
+window.addEventListener('scroll', requestDepth, { passive: true });
+window.addEventListener('resize', requestDepth, { passive: true });
+
+// カードの傾き（マウスのみ）。max = 最大角度。0 は灯りだけ
+const tiltItems = [];
+const setupTilt = (el, max, glare) => {
+    if (glare) {
+        const glareEl = document.createElement('span');
+        glareEl.className = 'card-glare';
+        glareEl.setAttribute('aria-hidden', 'true');
+        el.append(glareEl);
+    }
+    let rect = null;
+    const reset = () => {
+        rect = null;
+        el.classList.remove('is-tilting');
+        ['--rx', '--ry', '--ix', '--iy'].forEach((name) => el.style.removeProperty(name));
+    };
+    el.addEventListener('pointerenter', () => { rect = el.getBoundingClientRect(); });
+    el.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' || !motionOK()) return;
+        if (!rect) rect = el.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        el.classList.add('is-tilting');
+        el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+        if (max) {
+            el.style.setProperty('--rx', `${((0.5 - y) * max).toFixed(2)}deg`);
+            el.style.setProperty('--ry', `${((x - 0.5) * max).toFixed(2)}deg`);
+            el.style.setProperty('--ix', `${((0.5 - x) * 10).toFixed(1)}px`);
+            el.style.setProperty('--iy', `${((0.5 - y) * 8).toFixed(1)}px`);
+        }
+    }, { passive: true });
+    el.addEventListener('pointerleave', reset);
+    tiltItems.push(reset);
+};
+document.querySelectorAll('.character-card').forEach((el) => setupTilt(el, 7, true));
+document.querySelectorAll('.system-media').forEach((el) => setupTilt(el, 3, false));
+document.querySelectorAll('.link-card').forEach((el) => setupTilt(el, 0, false));
+
+// 「演出を減らす」切り替え時に呼ぶ
+function syncDepthFx() {
+    if (motionOK()) {
+        requestDepth();
+    } else {
+        ['--hp'].forEach((name) => rootEl.style.removeProperty(name));
+        ghostWords.forEach(({ word }) => word.style.removeProperty('--gp'));
+        tiltItems.forEach((reset) => reset());
+    }
+}
+syncDepthFx();
