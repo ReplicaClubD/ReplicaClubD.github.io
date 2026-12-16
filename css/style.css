@@ -918,3 +918,68 @@ section:not(#hero) { counter-increment: rcd-section; }
   .hero-cta, .news-cta, .cf-ribbon, .gallery-control, .video-toggle, .fx-toggle, .link-card, .character-card { border: 1px solid CanvasText; }
   .section-divider { background: CanvasText; }
 }
+
+/* ── 洗練：余白のリズム・発光の抑制・強弱の統一（2026-12-15） ── */
+/* 方針：光らせる場所を絞り、線は細く静かに。セクション間の継ぎ目を消し、余白を一定の間隔にそろえる */
+
+/* セクション：背景の継ぎ目と斜めの赤線をなくし、余白を詰めて一定にする */
+section:not(#hero) { padding-block: clamp(5.5rem, 9vw, 8.5rem); }
+section:not(#hero)::before { display: none; }
+#news, #about, #system, #movie, #screenshots, #characters, #links {
+  background-color: var(--ink-soft);
+  background-image: radial-gradient(70rem 42rem at -8% 50%, rgba(117, 18, 38, .11), transparent 70%);
+}
+#movie, #characters, #system { background-image: radial-gradient(70rem 42rem at 108% 50%, rgba(53, 116, 130, .07), transparent 70%); }
+.section-divider { margin-bottom: clamp(2.75rem, 5vw, 4.25rem); background: linear-gradient(90deg, rgba(228, 38, 63, .38), var(--line) 28%, transparent 72%); }
+
+/* 細い線の発光をやめて、くっきりさせる */
+.nav-logo::before,
+.about-text::before,
+.character-card::after,
+.news-feature::before,
+.gallery-progress span { box-shadow: none; }
+.title-sqrt { text-shadow: none; }
+
+/* 見出しの強弱：太字を控えて、細い明朝の見出しと調子をそろえる */
+.system-name { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 500; letter-spacing: .14em; }
+.system-catch { font-weight: 500; }
+.about-text h3 { font-weight: 300; }
+
+/* 日本語の改行：1文字だけの行を出さない */
+p, .character-role, .link-handle { text-wrap: pretty; }
+.about-text p, .system-desc, .news-item a { word-break: auto-phrase; line-break: strict; }
+
+/* お知らせ：赤を面ではなく線で効かせる */
+.news-feature {
+  border-width: 1px;
+  border-color: rgba(228, 38, 63, .5);
+  background: linear-gradient(110deg, rgba(116, 18, 38, .32), rgba(30, 10, 18, .42) 52%, rgba(13, 10, 15, .3));
+  box-shadow: var(--shadow);
+}
+.news-feature { clip-path: none; }
+.news-feature::before { width: 28%; height: 1px; }
+.news-title { font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.3rem); text-shadow: none; }
+.news-date-day { font-weight: 500; text-shadow: none; }
+.news-cta { box-shadow: 0 10px 26px rgba(0, 0, 0, .35); }
+.news-cta:hover { box-shadow: 0 14px 34px rgba(116, 18, 38, .45); }
+
+/* トップのクラファン告知：点滅する光をやめ、静かな影に */
+.cf-ribbon { animation: none; box-shadow: 0 12px 32px rgba(0, 0, 0, .5); border-color: rgba(255, 255, 255, .22); }
+.cf-ribbon:hover { box-shadow: 0 16px 38px rgba(0, 0, 0, .55); }
+
+/* あらすじ：画像まわりの枠を一段控えめに。タグは赤枠をやめて中立に */
+.about-image-placeholder::before { opacity: .5; }
+.about-image-placeholder::after { border-color: rgba(138, 216, 220, .32); }
+.system-media::before { opacity: .5; }
+.tag { border-color: rgba(235, 223, 222, .16); background: rgba(255, 255, 255, .02); color: #c4babd; }
+
+/* 登場人物・リンク：ホバーの浮きを控えめに */
+.character-card:hover { box-shadow: 0 26px 60px rgba(0, 0, 0, .5); }
+.link-card:hover { transform: translateX(3px); }
+.link-icon { border-color: rgba(228, 38, 63, .3); }
+
+/* スマホ：背景英字が見出しラベルに重ならない位置へ */
+@media (max-width: 620px) {
+  section:not(#hero) { padding-block: 5rem; }
+  .ghost-word { top: .5rem; font-size: 20vw; }
+}
